@@ -1,0 +1,1255 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.85in,centering,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,65,91}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Zhouding Liu},pdfdisplaydoctitle=true}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\raggedbottom
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\Eur}{\mathcal E}
+\newcommand{\dt}{\mathrm{d}}
+\title[European representation of the American put]{European representation of the American put depends on the interest-to-variance ratio}
+\author{Zhouding Liu}
+\date{December 30, 2026 \quad $\cdot$\quad Preliminary research draft, version 2.0}
+\subjclass[2020]{60G40, 91G20, 35R35, 30E10}
+\keywords{American put, European representation, optimal stopping, free boundary, heat kernel, complete monotonicity}
+\begin{document}
+\begin{abstract}
+Can a European payoff dominate an American put and have the same price throughout its continuation set? In the Black--Scholes model without dividends the answer depends on the ratio $k=2r/\sigma^2$. For sufficiently small positive $k$ we prove nonrepresentability on every positive horizon, even with measure payoffs, and a strict price gap at every continuation point. For each $k$ in an open interval containing $1$, a single continuous payoff represents the put at every maturity. We construct the example at $k=1$ with interval arithmetic and prove its stability analytically. This provides a counterexample to the general nonrepresentability conjecture. We use a Laplace transform of the exercise boundary, analytic continuation in maturity and a sign estimate for the derivative of the inverse transform. The finite interval calculations are supplied with the manuscript.
+\end{abstract}
+\maketitle
+
+\section{The question and the result}
+
+Can a single European payoff dominate immediate exercise at every time and agree with the American price everywhere that waiting is optimal? Jourdain and Martini \cite{JM1,JM2} studied this embedding problem and ruled out a class of candidates for the put. Lenga \cite[\S3.2]{Lenga} records the conjecture of nonrepresentability without that restriction. Christensen, Kallsen and Lenga \cite{CKL} give a conditional representation theorem and numerical evidence for representability in a particular example. We establish the negative conclusion on an interval of parameters and prove representability on an open interval containing $1$. Our proof allows terminal measures with singular parts and imposes no growth condition at zero stock price beyond the finiteness implied by pricing.
+
+Let $K>0$ be the strike, $r>0$ the interest rate and $\sigma>0$ the volatility. Use prices in units of $K$, state $x=\log(K/S)$, time to maturity $t=\sigma^2\tau_{\rm cal}/2$ and parameters
+\[
+ k=2r/\sigma^2,\qquad d=1-k,\qquad c=(1+k)/2.
+\]
+For a standard Brownian motion $W$ write $X_s=x+ds+\sqrt2 W_s$ and set
+\[
+ g(x)=(1-e^{-x})^+,\qquad
+ V(t,x)=\sup_{\tau\le t}\E_x[e^{-k\tau}g(X_\tau)],\qquad
+ E(t,x)=\E_x[e^{-kt}g(X_t)].
+\]
+The supremum is over stopping times. For a nonnegative Radon measure $f$ let
+\begin{equation}\label{kernel}
+ \Eur_f(t,x)=\int_{\R} K_t(x,y) f(\dd y),\qquad
+ K_t(x,y)=\frac{1}{\sqrt{4\pi t}}
+  \exp\left(-\frac{(y-x)^2}{4t}+\frac{d(y-x)}2-c^2 t\right).
+\end{equation}
+A function denotes the corresponding density with respect to Lebesgue measure. Thus $E=\Eur_g$. The exercise set at $t>0$ is $[b(t),\infty)$, with $b(0)=0$ by convention.
+
+A measure \emph{dominates} on $(0,T]$ if $\Eur_f(t,x)\ge g(x)$ there for every $x$. It \emph{represents} if in addition $\Eur_f=V$ whenever $0<t\le T$ and $x<b(t)$. For a payoff function the value at expiry may be required to dominate $g$ pointwise, by changing it on a null set if necessary.
+
+\begin{theorem}\label{main}
+There exists $k_0>0$ such that for $0<k<k_0$ the following conclusions hold.
+\begin{enumerate}
+\item No nonnegative measure represents the put on any positive time interval $(0,T]$.
+\item For every $T>0$ and $x<b(T)$,
+\begin{equation}\label{gap}
+ \inf_{f\ {\rm dominates\ on}\ (0,T]}\Eur_f(T,x)>V(T,x).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{open} gives the complementary result for $|k-1|<\epsilon$ with some $\epsilon>0$. For each such $k$ a single continuous European payoff represents the put simultaneously at all positive maturities. At $k=1$ (Theorem~\ref{example}) its leading term in stock-price coordinates at $S\downarrow0$ is $K^2/(4S)$. The construction uses interval arithmetic, whose role and reproduction are described in the appendices. This example refutes the general negative conjecture in the sense of \cite[Definition 2.8 and \S3.2]{Lenga}. The nonexistence result for the family in \cite{JM2} remains intact. A classification at each $k$ is still open.
+
+We do not give numerical values of $k_0$ or $\epsilon$. For example the numerical specification $r=0.06$, $\sigma=0.4$ in \cite[\S4]{CKL} gives $k=0.75$, which our results do not decide. The gap need not be uniform in the parameters or the starting point. We first prove that local representation forces global agreement on the continuation set. We then derive a real-variable estimate from stopping costs and use complex time to obtain a contradiction. Section~\ref{quant} quantifies the gap at the strike for $T=2\log(1/k)$. Section~\ref{criterion} gives an independent test valid at every positive $k$, and Section~\ref{oscillate} proves an oscillation constraint at those rates.
+
+\section{From short maturities to all maturities}\label{extension}
+
+We use classical facts on the Black--Scholes put, in the sign convention for $x$ stated above. The function $b$ is continuous and increasing from zero, is smooth at positive times and tends to $\log(1+1/k)$. Smooth fit holds and the solution is smooth up to the boundary from the continuation side on compact positive time intervals. See Chen and Chadam \cite[\S\S2--3]{CC} for the free boundary, regularity argument and integral representation. In particular, putting $L=\partial_{xx}+d\partial_x-k$, we have
+\begin{equation}\label{source}
+ (\partial_t-L)V=k\ind_{\{x\ge b(t)\}},\qquad V(0,\cdot)=g
+\end{equation}
+in distributions. Indeed, $Lg=-k$ in the exercise region and smooth fit removes the surface measure. Duhamel's formula gives, with $\Phi$ the standard normal distribution function,
+\begin{equation}\label{premium}
+ V(t,x)=E(t,x)+k\int_0^t e^{-ks}
+ \Phi\left(\frac{x+ds-b(t-s)}{\sqrt{2s}}\right)\dd s.
+\end{equation}
+In particular $0\le (V-E)/k\le t$.
+
+\begin{lemma}\label{analytic}
+The function $b$ is real analytic for $t>0$. For fixed $x\le 0$, $V(\cdot,x)$ is real analytic on $(0,\infty)$. For each $t>0$, $V(t,\cdot)$ is real analytic on $(-\infty,b(t))$.
+\end{lemma}
+\begin{proof}
+We supply the time regularity argument, since smoothness alone would not justify continuation in maturity. Write $w(t,y)=V_t(t,b(t)-y)$ for $y\ge0$, taking traces from $y>0$. Differentiating value matching and smooth fit, then using the equation, gives
+\[
+ V_t(t,b(t)-)=0,\qquad V_{xx}(t,b(t)-)-g''(b(t))=k,\qquad
+ w_y(t,0)=k b'(t).
+\]
+Consequently on the fixed half-line
+\begin{equation}\label{autonomous}
+ w_t=w_{yy}+N(w),\quad w(t,0)=0,\quad
+ N(h)=-\big(d+h'(0)/k\big)h'-kh .
+\end{equation}
+On every compact positive time interval $w,w_y$ are bounded, by boundary regularity on bounded strips and interior parabolic derivative estimates for the bounded function $V$ away from the boundary. Higher derivatives needed for classical evolution are obtained in the same way on smaller time intervals.
+
+Let $Y=C_b([0,\infty),\C)$ and $D=\{h\in C_b^1([0,\infty),\C): h(0)=0\}$ with its $C^1$ norm. The Dirichlet heat operator $S(z)$, defined by Gaussian convolution of the odd extension, is holomorphic for $\Re z>0$. On $0<|z|\le1$, $|\arg z|<\pi/4$, it satisfies
+\[
+ \norm{S(z)}_{D\to D}\le C,\qquad
+ \norm{S(z)}_{Y\to D}\le C |z|^{-1/2}.
+\]
+These estimates follow from the $L^1$ norms of the complex Gaussian and its derivative. In the first bound one can differentiate the continuous odd extension before convolution.
+
+For real $s>0$ consider on a truncated sector of radius $\delta$ the map
+\[
+ h(z)\longmapsto S(z)w(s,\cdot)
+       + z\int_0^1 S((1-v)z) N(h(vz))\dd v .
+\]
+The polynomial $N:D\to Y$ is Lipschitz on bounded balls. On a sufficiently large closed ball of bounded holomorphic $D$-valued functions, the integral term has norm and Lipschitz constant at most $C_{\rm ball}\sqrt{\delta}$. Holomorphy follows by truncation of the integral and locally uniform convergence. Choosing $\delta$ small gives a contraction, uniformly for $s$ in any given compact subinterval of $(0,\infty)$. On the real segment the classical solution satisfies the same formula by Duhamel's principle and lies in the ball by the bounds above. Uniqueness there identifies it with the fixed point. Starting just to the left of any prescribed time proves analyticity of $w$ and hence of $b'=w_y(\cdot,0)/k$.
+
+For spatial analyticity in \eqref{premium}, if $x<b(t)$ then for all sufficiently small $s$ the Gaussian tail in a small complex neighborhood of $x$ is $O(e^{-a/s})$ for some $a>0$. This follows by integrating the Gaussian along a horizontal ray in the left half-plane. The rest of the integral is locally holomorphic. For time analyticity near $t_0>0$ and $x\le0$, use $v=t-s$ in \eqref{premium}. Integrate first over $0\le v\le t_0/2$, where the kernel is regular in $t$, then along the straight segment from $t_0/2$ to $t$, using the holomorphic extension of $b$ near $[t_0/2,t_0]$. Near the moving endpoint, $b(t_0)-x>0$ and $t-v$ stays in a narrow sector about the positive axis. The same Gaussian estimate gives $O(e^{-a/|t-v|})$ there. Parameterizing the segment by a real unit interval proves holomorphy by dominated convergence.
+\end{proof}
+
+
+\begin{proposition}\label{extensionprop}
+If $f$ represents on $(0,T]$, then $f=g\,\dt x+k m$ for a nonnegative measure $m$ supported on $[0,\infty)$. The kernel integral for $f$ is finite for all $t>0$ and all $x\in\R$, and
+\begin{equation}\label{global}
+ \Eur_m(t,x)=H(t,x):=\frac{V(t,x)-E(t,x)}k
+ \qquad(t>0,\ x<b(t)).
+\end{equation}
+This conclusion does not assume dominance beyond $T$.
+\end{proposition}
+\begin{proof}
+Finiteness at a single $(t_1,0)$ implies vague convergence of $\Eur_f(t,x)\dd x$ to $f$ as $t\downarrow0$. Indeed, against a continuous test function with compact support the adjoint kernels form an approximate identity, with the tails dominated by a constant times $K_{t_1}(0,y)$ for $t<t_1/2$ sufficiently small and $|y|$ large. Dominance yields $f\ge g\,\dt x$. On $x<0$ the functions agree with $V$ at small times and converge boundedly to zero. Thus $m$ has the asserted support.
+
+Since $0<b(t)$ at all positive times, the price at $x=0$ is known for $0<t\le T$. With $\nu$ the image of $e^{dy/2}f(\dd y)$ under $y\mapsto y^2$,
+\begin{equation}\label{laplace}
+ \int_{[0,\infty)} e^{-\lambda u}\nu(\dd u)
+     =\sqrt{4\pi t}\,e^{c^2t}V(t,0),\qquad \lambda=1/(4t).
+\end{equation}
+The right side is real analytic for every $\lambda>0$ by Lemma~\ref{analytic}. A positive Laplace transform cannot have a positive abscissa of convergence $\lambda_*$ in this situation. Otherwise, by the identity theorem, it agrees with the right side above $\lambda_*$. At a point $\lambda_1$ just to the right of $\lambda_*$ the Taylor series of the right side converges at some $\lambda_1-h<\lambda_*$ with $h>0$. Its terms there are
+\[
+ \frac{h^j}{j!}\int u^j e^{-\lambda_1 u}\nu(\dd u).
+\]
+Summing by monotone convergence contradicts divergence below $\lambda_*$. Thus \eqref{laplace} holds for every positive $\lambda$.
+
+Gaussian comparison now gives finiteness of \eqref{kernel} everywhere, holomorphy in $t$ for $\Re t>0$ at fixed real $x$, and entire dependence on $x$ at fixed $t>0$. Applying Lemma~\ref{analytic} first in $t$ for each $x<0$ and then in $x$ at fixed $t$ proves \eqref{global}.
+\end{proof}
+
+\section{A real asymptotic estimate from stopping costs}
+
+In this section let $k=e^{-B}$ and $B\to\infty$. Write
+\[
+ \ell=\log B,\qquad x_B=B-\ell,\qquad t_B(u)=B+\sqrt B\,u,\qquad
+ p(u)=\Phi(u/\sqrt2).
+\]
+We use $O_R$ for a bound uniform over real $|u|\le R$ for each fixed $R<\infty$.
+
+\begin{proposition}\label{window}
+For all sufficiently large $B$ depending on $R$, $x_B<b(t_B(u))$ throughout $|u|\le R$, and
+\begin{equation}\label{asymp}
+ t_B(u)-H(t_B(u),x_B)=\ell+1+\log p(u)+O_R(B^{-1/8}\log B).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $t=t_B(u)$, $x=x_B$ and $C(h,y)=\E_y[e^{-kh}(e^{-X_h}-1)^+]$. For $y\ge0$ put--call parity gives
+\[
+ g(y)-E(h,y)=1-e^{-kh}-C(h,y).
+\]
+We may restrict stopping times to $\tau\le t$ such that $X_\tau\ge0$ on $\{\tau<t\}$, since replacing premature zero payoffs by waiting until $t$ can only help. Optional sampling of the discounted European put gives the exact formula
+\begin{equation}\label{cost}
+ t-H(t,x)=\inf_\tau \E_x\left[
+ \tau+D(\tau)+\ind_{\{\tau<t\}}e^{-k\tau}\frac{C(t-\tau,X_\tau)}{k}\right],
+\quad
+ D(v)=\int_v^t(1-e^{-ks})\dd s .
+\end{equation}
+Here $0\le D\le kt^2/2$. In particular the cost bounds $\E_x\tau$ from above. For $h>0$, exponential tilting of the Gaussian gives
+\begin{equation}\label{tilt}
+ \frac{C(h,y)}k=e^{B-y}\E[(1-e^Z)^+],\qquad
+ Z\sim N(y-(1+k)h,2h).
+\end{equation}
+Writing $a(h,y)=((1+k)h-y)/\sqrt{2h}$, we have
+\begin{equation}\label{bracket}
+ \Phi(a(h,y))-\frac1{\sqrt{4\pi h}}
+ \le \E[(1-e^Z)^+]\le\Phi(a(h,y)).
+\end{equation}
+Indeed, the omitted expectation of $e^Z$ on $Z<0$ is bounded by the maximum density of $Z$ times $\int_{-\infty}^0 e^v\dd v$.
+
+\smallskip\noindent
+\emph{Upper bound.}
+Stop upon hitting $y_*=B+\log p(u)$, or at $t$ if earlier. For large $B$ this level exceeds $x$ and is positive. Since $X_\tau\le y_*$, optional sampling yields
+\[
+ \E_x\tau\le\frac{\ell+\log p(u)}{1-k}.
+\]
+At an early hit, $a(h,y_*)$ is increasing in $h$, so the last term in \eqref{cost} is bounded by
+\[
+ p(u)^{-1}\Phi(a(t,y_*))=1+O_R(B^{-1/2}).
+\]
+This proves the required upper bound.
+
+\smallskip\noindent
+\emph{Lower bound.}
+By the upper bound we need only consider stops with $\E_x\tau\le2\ell$ for $B$ sufficiently large. Put $h_0=B^{1/4}$. On $\{\tau\le h_0,\ X_\tau\le B+1\}$, the argument of $\Phi$ in \eqref{bracket} is at least $u/\sqrt2-O_R(B^{-1/4})$. Equations \eqref{tilt}--\eqref{bracket} therefore give, with $q=p(u)-C_R B^{-1/4}\in(0,1)$ for a suitable constant $C_R$,
+\[
+ e^{-k\tau} C(t-\tau,X_\tau)/k\ge q e^{B-X_\tau}
+                  \ge 1+\log q+B-X_\tau .
+\]
+The affine lower bound is nonpositive when $X_\tau>B+1$. It thus works on all of $\{\tau\le h_0\}$. To use it everywhere it suffices to subtract at most
+\begin{align*}
+ \E_x[(1+\log q+B-X_\tau)^+\ind_{\{\tau>h_0\}}]
+ &\le (1+\ell)\Prob_x(\tau>h_0)
+   +\sqrt{2\,\E_x\tau\,\Prob_x(\tau>h_0)}\\
+ &=O_R(B^{-1/8}\log B).
+\end{align*}
+We used $d>0$, $\E W_\tau^2=\E\tau$ and Markov's inequality. Finally
+\[
+ \E_x[\tau+1+\log q+B-X_\tau]
+     =\ell+1+\log q+k\E_x\tau .
+\]
+This proves \eqref{asymp} since $p$ is bounded away from zero on the given interval. Immediate exercise has cost at least $q e^{B-x_B}=qB$, strictly larger than the upper bound for large $B$. Hence the entire stated window is in continuation.
+\end{proof}
+
+
+\section{A complex zero and the price gap}
+
+\begin{lemma}\label{propagate}
+Let $B_j\to\infty$. Suppose $F_j$ are holomorphic on domains that eventually contain each fixed closed disk centered at zero, with
+\[
+ \sup_{|z|\le R}|F_j(z)|\le C_R B_j^A,\qquad
+ \sup_{[-1,1]}|F_j|\le C B_j^{-\beta}
+\]
+for all sufficiently large $j$, where $A\ge0$ and $\beta>0$ do not depend on $R$. Then $F_j\to0$ locally uniformly in $\C$, as do their derivatives.
+\end{lemma}
+\begin{proof}
+On $\C\setminus[-1,1]$, let $h(z)=\log|z+\sqrt{z^2-1}|$ with the square root asymptotic to $z$ at infinity. Extend $h$ by zero on the slit. The level $h=a>0$ is an ellipse. By subharmonic comparison on its slit interior,
+\[
+ \log|F_j(z)|\le
+ (1-h(z)/a)\log(C B_j^{-\beta})+(h(z)/a)\log(C_a' B_j^A).
+\]
+For a fixed compact set choose $a$ so large that the coefficient of $\log B_j$ is strictly negative throughout that set. Cauchy's estimates give the derivative assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, part 1]
+Suppose there is a sequence of representations with $k=e^{-B}\downarrow0$, possibly on different horizons. Use the corresponding nonnegative $m$ in Proposition~\ref{extensionprop}. For complex $z$ put
+\[
+ G_B(z)=\Eur_m(t_B(z),x_B)-t_B(z)+\ell+1 .
+\]
+For each fixed $R$ and $|z|\le R$ write $t=t_B(z)$, $t'=|t|^2/\Re t$. The exact modulus comparison in \eqref{kernel} is
+\begin{equation}\label{complex}
+ |K_t(x_B,y)|=\left(\frac{t'}{|t|}\right)^{1/2}
+        e^{c^2(t'-\Re t)}K_{t'}(x_B,y).
+\end{equation}
+Here $0\le t'-\Re t\le2R^2$ for large $B$, and $t'=B+O_R(\sqrt B)$. By Proposition~\ref{window} the real point $(t',x_B)$ belongs to the continuation set. Positivity and \eqref{global} give
+\[
+ \sup_{|z|\le R}|G_B(z)|\le C_R B,
+ \qquad
+ G_B(u)=-\log p(u)+O(B^{-1/8}\log B),\quad -1\le u\le1 .
+\]
+The exponent in the first estimate is independent of $R$.
+
+Extend $p$ to the entire function with $p(0)=1/2$ and $p'(z)=e^{-z^2/4}/\sqrt{4\pi}$. On the half-plane $\Re t_B(z)>0$ define
+\begin{equation}\label{FB}
+ F_B(z)=p(z)G_B(z)-p(0)G_B(0)
+        -\int_0^z p'(w)G_B(w)\dd w+p(z)-p(0).
+\end{equation}
+On $[-1,1]$ the expression vanishes identically when $G_B$ is replaced by $-\log p$. Consequently $F_B=O(B^{-1/9})$ there and $F_B=O_R(B)$ on every fixed disk. By Lemma~\ref{propagate}, $F_B'\to0$ locally uniformly. Yet
+\[
+ F_B'=pG_B'+p'.
+\]
+The entire function $p$ has a zero $z_0$. Otherwise $p(-z)=1-p(z)$ would make $p$ omit both 0 and 1, contradicting the little Picard theorem. At this zero $F_B'(z_0)=p'(z_0)\ne0$ for every sufficiently large $B$. This contradiction rules out the sequence.
+\end{proof}
+
+\begin{proposition}\label{contact}
+For any $k>0$, if the infimum in \eqref{gap} equals $V(T,x)$ at a single continuation point, then a nonnegative measure represents on every horizon strictly less than $T$.
+\end{proposition}
+\begin{proof}
+First, dominance by a nonnegative kernel price implies dominance of $V$. For example, apply the semigroup identity successively on a finite exercise grid, keeping all remaining maturities positive. Grids with mesh tending to zero and last possible exercise time tending to maturity give the assertion by continuity and boundedness of $g$. This works also at a point with finite price but without a global integrability assumption at its maturity.
+
+Let $f_n$ be a minimizing sequence at $(T,x)$ and $M=\sup_n\Eur_{f_n}(T,x)<\infty$. The measures $K_T(x,y) f_n(\dd y)$ have a vaguely convergent subsequence with finite limit $\mu$. Set $f(\dd y)=K_T(x,y)^{-1}\mu(\dd y)$. For every $0<s<T$ and every $z$, the ratio $K_s(z,y)/K_T(x,y)$ is continuous and vanishes at infinity. The mass bound therefore gives $\Eur_{f_n}(s,z)\to\Eur_f(s,z)$, so the limit dominates $g$ and $V$ at every such point.
+
+For fixed $0<s<T$, start at $(T,x)$ and stop on first reaching the exercise region or when remaining time reaches $s$, whichever comes first. Call this time $\theta$. The discounted $V$ is a martingale up to $\theta$, by \eqref{source}, localization and boundedness. The discounted kernel price for each $f_n$ is also a martingale up to $\theta$, by conditioning its integrable value at remaining time $s$. Subtraction and nonnegativity show
+\[
+ \E_x\!\left[e^{-k(T-s)}
+   (\Eur_{f_n}-V)(s,X_{T-s})\ind_{\{\theta=T-s\}}\right]
+ \le \Eur_{f_n}(T,x)-V(T,x).
+\]
+Fatou's lemma makes the left side zero for $f$. The law of $X_{T-s}$ on the event of no boundary hit charges every open subinterval of $(-\infty,b(s))$. Indeed any such interval can be reached along a continuous path strictly below the continuous boundary, and Brownian motion has full support in the uniform topology. Continuity in space implies equality throughout that interval of continuation. Since $s$ was arbitrary this proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, part 2]
+Dominance gives the weak inequality. Equality would contradict part 1 by Proposition~\ref{contact}. The infimum is finite since a constant terminal payoff of $e^{kT}$ dominates.
+\end{proof}
+
+
+
+\section{A quantitative gap at a moving maturity}\label{quant}
+
+The compactness argument for \eqref{gap} gives no rate. We next give a direct lower bound at the strike for a family of long maturities. It uses an interval of starting log prices to test the error of a dominating payoff.
+
+\begin{theorem}\label{rate}
+Let $k=e^{-B}$. For some absolute $C_*>0$ and all sufficiently large $B$,
+\begin{equation}\label{qgap}
+ \inf_{f\ {\rm dominates\ on}\ (0,2B]}
+   \big(\Eur_f(2B,0)-V(2B,0)\big)
+ \ \ge\ k\exp(-C_*\sqrt{\log B}).
+\end{equation}
+In particular the gap divided by $k$ is larger than $B^{-\epsilon}$ for each fixed $\epsilon>0$ and all sufficiently large $B$ depending on $\epsilon$.
+\end{theorem}
+
+\begin{proof}
+Put $R=\sqrt{\log B}$, fix $A>1$ to be chosen later, and put
+\[
+ w=\sqrt B\,e^{-AR},\qquad I=[B-2w,B-w].
+\]
+All constants in the exponential bounds below can be taken independent of $A$. The required lower threshold on $B$ can depend on $A$.
+
+\smallskip\noindent
+\emph{Uniform stopping estimate.}
+For $x\in I$, $|u|\le R$ real and $t=t_B(u)$, we claim
+\begin{equation}\label{wide}
+ |t-H(t,x)-(B-x)-1-\log p(u)|\le C e^{-AR/2},
+ \qquad b(t)>B-w/2.
+\end{equation}
+Here are the changes to Proposition~\ref{window}. They also apply with $B-x=w/2$. The Gaussian tail bound gives
+\[
+ p(u)\ge c_1 B^{-1/4}/(1+R),\qquad
+ (\log\Phi)'(v)\le C(1+|v|) \quad(v\in\R).
+\]
+At the upper-bound level $y_*=B+\log p(u)$ the difference $|a(t,y_*)-u/\sqrt 2|$ is $O((1+R^2)/\sqrt B)$. The upper bound thus has error $O(e^{-AR/2})$, since $B^{-c_2}=o(e^{-AR})$ for each fixed $c_2>0$. For the lower bound use $\tau\le4w$ in place of $\tau\le h_0$. Then
+\[
+ a(t-\tau,B+1)\ge u/\sqrt2-C(e^{-AR}+(1+R^2)/\sqrt B).
+\]
+Using the two Gaussian bounds above in \eqref{bracket}, including its density error divided by $p(u)$, permits $q=p(u)(1-e^{-AR/2})$ in the affine lower bound for all sufficiently large $B$. On $\{\tau>4w\}$ its positive part is at most
+\[
+ \left(\sup_{s\ge0}(-\sqrt2 W_s-s/4)-w/2\right)^+
+\]
+for large $B$, since $1+2w-(d-1/4)4w\le-w/2$. The expectation is exponentially small in $w$ by the exponential martingale inequality. Immediate exercise at $B-w/2$ has cost at least $q e^{w/2}$, proving the boundary assertion as well.
+
+\smallskip\noindent
+\emph{From one price to an interval.}
+Suppose a dominating $f$ has normalized error
+\[
+ \Delta_f=(\Eur_f(2B,0)-V(2B,0))/k\le e^{-2AR}.
+\]
+By the approximate identity argument of Proposition~\ref{extensionprop}, $m=(f-g\,\dt x)/k\ge0$. Then $\Eur_m(2B,0)\le2B+1$. At $s<2B$ the error $\Eur_m(s,x)-H(s,x)$ is nonnegative everywhere. For $|u|\le R$, apply the stopped martingale comparison from Proposition~\ref{contact} down to remaining time $t=t_B(u)$. The density at $x\in I$ of paths that have stayed in continuation is at least
+\[
+ c_3 B^{-1/2} \exp(-C(1+u^2)).
+\]
+Indeed, by \eqref{wide} and monotonicity, the constant barrier $a_0=B-w/2$ lies below the exercise boundary throughout the path. The unconditional endpoint density at elapsed time $l=2B-t$ satisfies this bound since $|x-dl|\le C\sqrt B(1+|u|)$. The Brownian bridge with variance rate two stays below $a_0$ with probability $1-\exp(-a_0(a_0-x)/l)\ge1/2$, by reflection. Including the discount, we obtain
+\begin{equation}\label{meanerror}
+ \frac1w\int_I(\Eur_m-H)(t,x)\dd x
+ \le C\Delta_f e^{AR+C(1+u^2)}.
+\end{equation}
+
+\smallskip\noindent
+\emph{Propagation on a growing disk.}
+On $|z|\le R$ define the holomorphic average
+\[
+ G(z)=\frac1w\int_I
+ \big(\Eur_m(t_B(z),x)-t_B(z)+B-x+1\big)\dd x .
+\]
+For $t'=|t_B(z)|^2/\Re t_B(z)$, \eqref{complex} holds with $x$ in place of $x_B$. For large $B$, $t'=B+O(\sqrt B R)$, and completing the square gives
+\[
+ \frac{K_{t'}(x,y)}{K_{2B}(0,y)}
+ \le \sqrt{\frac{2B}{t'}}
+ \exp\left(k(2B-t')+\frac{(x-d(2B-t'))^2}{4(2B-t')}\right).
+\]
+These bounds give domination on a neighborhood of the disk and $\sup |G|\le\exp(C R^2)$. On its real diameter, \eqref{wide} and \eqref{meanerror} give
+\[
+ |G(u)+\log p(u)|\le C e^{-AR/2}+C e^{-AR+C(1+u^2)} .
+\]
+Form $F$ from $G$ as in \eqref{FB}. Because $0\le p\le1$ on the real axis and $p'$ integrates to one there, we can choose a fixed $D>0$ independent of $A$ such that $J(z)=e^{-Dz^2}F(z)$ satisfies
+\[
+ \sup_{[-R,R]} |J|\le C e^{-AR/2},\qquad
+ \sup_{|z|\le R}|J|\le \exp(C_0 R^2)
+\]
+with $C_0$ independent of $A$. The second estimate uses $|p(z)|+|p'(z)|\le\exp(C R^2)$ on that disk.
+
+Choose an upper half-plane zero $z_0$ of $p$, using complex conjugation if needed, and a fixed small closed disk $K_0$ about it in the upper half-plane. In the upper half-disk of radius $R$ the harmonic measure of the semicircular arc is at most $C_{K_0}/R$ on $K_0$. For instance its harmonic function is $(2/\pi)\arg((R+z)/(R-z))$. Applying the two-constants inequality to $\log|J|$ yields on $K_0$
+\[
+ \log|J|\le \log C-AR/2+
+     (C_{K_0}/R)(C_0R^2+AR/2+|\log C|).
+\]
+Fix $A>2C_{K_0}C_0+2$. If such payoffs existed along a sequence $B\to\infty$, then $F$ would converge to zero uniformly on $K_0$, contradicting $F'(z_0)=p'(z_0)\ne0$. Taking $C_*=2A$ proves \eqref{qgap}.
+\end{proof}
+
+\section{A boundary criterion at arbitrary rates}\label{criterion}
+
+The previous argument gives no numerical value for $k_0$. We record an exact transform test, expressed entirely in terms of the real exercise boundary, that also applies outside the asymptotic regime. Put
+\[
+ \lambda(p)=(p-k)(p+1),\qquad
+ D_t(p)=\frac1p\int_0^\infty
+ e^{-\lambda(p)s-p(b(t+s)-b(t))}\dd s,\qquad p>k,\quad t\ge0.
+\]
+A function $D$ is completely monotone on $(k,\infty)$ if it has derivatives of all orders there and $(-1)^n D^{(n)}\ge0$ for all $n\ge0$.
+
+\begin{theorem}\label{test}
+A nonnegative measure represents the put on $(0,T]$ if and only if $D_t$ is completely monotone on $(k,\infty)$ for every $0\le t\le T$. The unique candidate is $f=g\,\dt x+k m$ where $m$ is supported on $[0,\infty)$ and
+\begin{equation}\label{candidate}
+ \int_{[0,\infty)} e^{-p y}m(\dd y)=D_0(p),\qquad p>k .
+\end{equation}
+A payoff function exists if and only if these conditions hold and $m$ is absolutely continuous.
+\end{theorem}
+
+\begin{proof}
+The resolvent of the discounted semigroup $\calP_s$ with kernel $K_s$ satisfies for $y\ge x$ and $p>k$
+\begin{equation}\label{green}
+ \int_0^\infty e^{-\lambda(p)s}K_s(x,y)\dd s
+       =\frac{e^{-p(y-x)}}{2p+d}.
+\end{equation}
+This follows by Gaussian integration since $\lambda(p)+c^2=(p+d/2)^2$ and $p+d/2>0$.
+
+Suppose first that a representation exists. Proposition~\ref{extensionprop} gives $\Eur_m(s,x)=H(s,x)$ for every $x<0$ and $s>0$. Taking Laplace transforms in $s$ using \eqref{premium} and \eqref{green} yields
+\[
+ \frac{e^{p x}}{2p+d}\int_{[0,\infty)}e^{-py}m(\dd y)
+ =\frac{e^{p x}}{2p+d}\int_0^\infty e^{-\lambda(p)v}
+                    \int_{b(v)}^\infty e^{-py}\dd y\dd v .
+\]
+Tonelli's theorem applies, and the right side is finite. This is \eqref{candidate}.
+
+Conversely, if $D_0$ is completely monotone, the Bernstein--Widder theorem applied to $D_0(k+\cdot)$, followed by multiplication of the resulting measure by $e^{ky}$, gives the unique $m$ in \eqref{candidate}. Its exponential integrability there ensures the kernel price is finite for all positive times. With $f=g\,\dt x+k m$, the preceding transform identity and uniqueness of Laplace transforms yield $\Eur_f(s,x)=V(s,x)$ for every $s>0$, $x<0$, using continuity in $s$. By spatial analyticity the equality extends to $x<b(s)$.
+
+It remains in both directions to test the exercise side. For each $t>0$ write
+\[
+ A_t(y)=\frac{\Eur_f(t,y)-V(t,y)}k .
+\]
+This continuous function vanishes on $y<b(t)$ and is absolutely integrable against $e^{-py}\dd y$ on $[b(t),\infty)$ for $p>k$. Indeed, the put terms are bounded and
+\[
+ \int_{\R}e^{-py}\Eur_m(t,y)\dd y=e^{\lambda(p)t}D_0(p).
+\]
+For $x<b(t)$ and $s>0$, monotonicity of $b$ gives equality at $(t+s,x)$. Applying the semigroup identity to $\Eur_f$ and \eqref{source} to $V$ gives
+\[
+ \calP_s A_t(x)
+   =\int_0^s\calP_{s-v}\ind_{[b(t+v),\infty)}(x)\dd v .
+\]
+A second use of \eqref{green}, justified by the absolute integrability just noted, shows
+\begin{equation}\label{shift}
+ \int_0^\infty e^{-p y}A_t(b(t)+y)\dd y=D_t(p).
+\end{equation}
+By uniqueness of Laplace transforms, the Bernstein--Widder theorem and continuity, $D_t$ is completely monotone precisely when $A_t$ is nonnegative. On $[b(t),\infty)$ this is exactly the required dominance. This proves both implications and the assertion about densities.
+\end{proof}
+
+\begin{corollary}
+For all sufficiently small $k>0$, $D_0$ itself fails to be completely monotone.
+\end{corollary}
+\begin{proof}
+The converse argument from \eqref{candidate} through continuation equality uses only complete monotonicity of $D_0$. A nonnegative $m$ satisfying that equality is already excluded by the complex-zero argument of Section~4, which never uses the sign of $A_t$ in the exercise region.
+\end{proof}
+
+
+\section{A restriction at every positive rate}\label{oscillate}
+
+There is also a necessary condition in the small-stock tail that uses no smallness of $k$. Write
+\[
+ b_\infty=\log(1+1/k),\qquad
+ h(x)=g(b_\infty)e^{k(x-b_\infty)},\qquad a=d/2.
+\]
+Here $h$ is the analytic continuation to all $x$ of the perpetual put price on $x<b_\infty$. In the exercise region the perpetual price itself is $g$. Notice that $h$ is invariant under the discounted semigroup, $h\ge g$, and
+\[
+ h(b_\infty)=g(b_\infty),\qquad h'(b_\infty)=g'(b_\infty),\qquad
+ h''(b_\infty)-g''(b_\infty)=k .
+\]
+
+\begin{theorem}\label{osc}
+Let $k>0$. Suppose that a nonnegative measure $f$ represents on some positive horizon. For every fixed $s\ge0$ put $f_0=f$ and $f_s(\dd y)=\Eur_f(s,y)\dd y$ if $s>0$. Write $\mu_s=f_s-h(y)\dd y$ and let $\mu_s^\pm$ be its two Jordan parts. For every $M\in\R$ and every $\epsilon>0$,
+\begin{equation}\label{oscclaim}
+ \int_{M}^\infty e^{(a+\epsilon)y}\mu_s^+(\dd y)
+ =\int_{M}^\infty e^{(a+\epsilon)y}\mu_s^-(\dd y)=\infty .
+\end{equation}
+Thus every tail $[M,\infty)$ contains positive-measure sets on which a representing density is respectively above and below $h$. At any positive maturity the two continuous price curves cross arbitrarily far out in that tail.
+\end{theorem}
+
+\begin{proof}
+First we bound $\delta(t)=b_\infty-b(t)>0$. Starting at $x=b(t)$, consider exercise upon hitting $b_\infty$ or at time $t$, whichever comes first. Optional sampling of the discounted $h$ and this lower bound on $V$ give
+\begin{align*}
+ h(x)-g(x)
+ &\le\int_{-\infty}^{b_\infty} K_t(x,y)(h(y)-g(y))
+ \big(1-e^{-(b_\infty-x)(b_\infty-y)/t}\big)\dd y\\
+ &\le C\delta(t)t^{-3/2}e^{-c^2t}
+ \quad(t\ge1).
+\end{align*}
+The first line uses Brownian bridge reflection. The second follows from $1-e^{-v}\le v$ and integrability at $-\infty$ since $a+k=c>0$. The left side is asymptotic to $k\delta(t)^2/2$. Thus
+\begin{equation}\label{deltabound}
+ \delta(t)\le C t^{-3/2}e^{-c^2t}\qquad(t\ge1).
+\end{equation}
+
+Set $U(t,x)=\Eur_f(t,x)$ using Proposition~\ref{extensionprop}. At $x=b(t)$ the function $U-g$ and its first spatial derivative vanish, and its second spatial derivative is $k$, by continuation equality and the boundary identities in Lemma~\ref{analytic}. The third spatial derivative of $U$ is bounded uniformly for $t\ge1$ and $|x-b_\infty|\le1$. Indeed for complex $z$ within distance two of $b_\infty$,
+\[
+ |K_t(z,y)|\le e^{(\Im z)^2/(4t)}
+ \sqrt{(t+1)/t}\,\exp\big(k+(\Re z-d)^2/4\big)\,K_{t+1}(0,y).
+\]
+This is Gaussian comparison, and $U(t+1,0)=V(t+1,0)\le1$. Apply Cauchy's estimates. Taylor expansion now gives
+\begin{equation}\label{flat}
+ 0<U(t,b_\infty)-h(b_\infty)
+  =\tfrac12 k\delta(t)^2+O(\delta(t)^3)
+  \le C t^{-3}e^{-2c^2t}
+\end{equation}
+for all sufficiently large $t$.
+
+Fix $s$. As $\lambda=1/(4t)\downarrow0$, the semigroup identity and \eqref{flat} imply
+\begin{align*}
+ I_s(\lambda)
+ &:=\int_{\R} e^{-\lambda(y-b_\infty)^2} e^{a(y-b_\infty)}\mu_s(\dd y)\\
+ &=\sqrt{4\pi t}\, e^{c^2t}\big(U(t+s,b_\infty)-h(b_\infty)\big).
+\end{align*}
+In particular $I_s(\lambda)>0$ for small positive $\lambda$, but $I_s(\lambda)=o(\lambda^n)$ for every $n\ge0$.
+
+To see why this forces \eqref{oscclaim}, push the two measures $e^{a(y-b_\infty)}\mu_s^\pm(\dd y)$ forward under $y\mapsto |y-b_\infty|$, writing their images as $\nu_\pm$. On $y<0$ the original weighted measures have an exponential moment of any order less than $c$, since $f_0$ vanishes there and $U(s,y)=V(s,y)\le h(y)$ for $s>0$. If either integral in \eqref{oscclaim} were finite, the corresponding image would have a positive exponential moment.
+
+Both images must then have identical finite even moments. Indeed, for any integer $n\ge0$,
+\[
+ \int_0^\infty e^{-\lambda z^2}
+ \left(\frac{1-e^{-\lambda z^2}}{\lambda}\right)^n
+ (\nu_+-\nu_-)(\dd z)
+ =\lambda^{-n}\sum_{j=0}^{n}(-1)^j\binom{n}{j} I_s((j+1)\lambda)\longrightarrow0 .
+\]
+The nonnegative integrands for the two measures separately increase to $z^{2n}$ as $\lambda\downarrow0$. Finiteness on one side and monotone convergence prove the claim. Expanding $\cosh(\epsilon' z)$ for small $\epsilon'>0$ shows that both images have an exponential moment. Their symmetrizations therefore have analytic moment generating functions near zero with all derivatives equal. Uniqueness gives $\nu_+=\nu_-$, contradicting strict positivity of $I_s$. This proves \eqref{oscclaim}.
+\end{proof}
+
+
+\section{A positive example at the symmetric point}\label{positive}
+
+We now set $k=1$. The drift of log moneyness vanishes, $c=1$, and $b_\infty=B:=\log 2$. The argument in this part is computer assisted. We specify the interval calculations in Appendix~\ref{cert} and supply the arithmetic scripts separately.
+
+\begin{theorem}\label{example}
+For $k=1$ there is a continuous function $f=g+m$ with $m=0$ on $(-\infty,0]$ and $m'>0$ on $(0,\infty)$, which represents the put on every positive horizon. The same $f$ works for all horizons, and $\Eur_f(t,x)>g(x)$ whenever $t>0$ and $x>b(t)$. As $y\downarrow0$,
+\[
+ m(y)\sim\frac{y^2}{4\log(1/y)},\qquad m'(y)\sim\frac{y}{2\log(1/y)}.
+\]
+\end{theorem}
+
+Together with Theorem~\ref{main} this disproves a parameter-independent assertion of nonrepresentability. Section~\ref{stable} extends the positive result to a neighborhood of $1$ without locating a transition in $k$.
+
+We invert $D_0$ on vertical lines. The main step is to show that its inverse has a positive derivative on the positive half-line. This uses estimates for the boundary at complex times. Once the sign is known, a comparison of two Gaussian integrals at the exercise boundary yields dominance at all maturities.
+
+\subsection{The analytic estimate used below}
+Use principal roots and logarithms unless a continuation is specified. For $t$ in the right half-plane put $X=\tfrac12\log(1+1/t)$, $x=1+X$ and define
+\begin{align}
+ P(X)&=p_0+\sum_j 2\,\frac{d_j(X-a_j)-m_j n_j}{(X-a_j)^2+m_j^2},\label{fit}\\
+ W(X)&=\sqrt x\left(1+\frac{s}{2x}+\frac{g_2}{x^2}
+                  +\frac{g_3}{x^3}+\frac{P(X)}{x^4}\right),\nonumber\\
+ b_*(t)&=B+e^{-t}(1+t)^{-3/2}(2\sqrt t\,W(X)-B).
+ \label{model}
+\end{align}
+Here $s=-1-\tfrac12\log(4\pi)$, $g_2=1/4-s^2/8$, $g_3=1/16-3s/8+s^3/16$. The exact decimal data are in Table~\ref{poles}. The poles do not meet the image of the right half-plane, since $\Re X\ge0$ and $|\Im X|\le\pi/4$. The pole data serve only as a comparison function. No approximation to the true boundary is assumed.
+
+\begin{lemma}\label{complexb}
+The exercise boundary for $k=1$ extends to a bounded holomorphic function on $\Re t>0$, continuous up to the imaginary axis, with
+\begin{align}
+ |b(t)-b_*(t)|&\le .006\sqrt{|t|},\label{tube}\\
+ |b(ir)-B|&\le .12/\sqrt r\quad (r\ge16),\qquad
+ \Re b(ir)\ge0,\qquad \Im b(ir)\ge-r/20 \quad(r>0).\label{lated}
+\end{align}
+Also $b(t)=2\sqrt t\,(\sqrt{-\log(4\pi t)/2}+o(1))$ at zero uniformly in the closed right half-plane.
+\end{lemma}
+
+We prove the lemma in Section~\ref{fixed}. We first give its application so that the precision required of the estimates is apparent.
+
+\subsection{The inverse transform}
+Write $D=D_0$. For $p=\sigma+iv$ with $\sigma>1$ and $v>0$ the analytic continuation of $D$ is
+\begin{equation}\label{rotation}
+ D(p)=\frac{-i}{p}\int_0^\infty e^{i(p^2-1)r-p b(-ir)}\dd r.
+\end{equation}
+Here $\sigma$ denotes a Laplace abscissa within this proof. For $v$ sufficiently small the rotation follows by Cauchy's theorem and boundedness of $b$. On any compact subset of the open first quadrant the rotated integral converges normally. This also continues the transform into that quadrant. Use conjugation below the real axis. For $0\le v\le\sigma/2$ and $\sigma\ge3/2$ the original integral on the positive real axis is available.
+
+Uniformly for $\sigma\ge3/2$ as $\rho=|p|\to\infty$,
+\begin{equation}\label{asD}
+ D(p)=\frac{1+o(1)}{2p^3\log\rho}.
+\end{equation}
+Here are details of the uniformity in this assertion. Use the real ray for $v\le\sigma/2$ and \eqref{rotation} otherwise. Let $\omega$ be $1$ or $-i$ accordingly, and $r=z/(\rho^2\log\rho)$. At fixed $z>0$, $p b(\omega r)=2(p/\rho)\sqrt{\omega z}+o(1)$, with the real part of $(p/\rho)\sqrt\omega$ bounded below by an absolute positive constant. For $r\le\rho^{-1}$ the modulus of the integrand is bounded by $C e^{-c_1\sqrt z}$ from the uniform asymptotic of Lemma~\ref{complexb}. On the real ray the remaining tail is exponentially small by the factor $e^{-(\Re p^2-1)r}$. On the imaginary ray, between $\rho^{-1}$ and a sufficiently small fixed $r_0$ use $\Re(p b(-ir))\ge c_2\rho\sqrt r$. Beyond $r_0$, \eqref{lated} gives an upper bound $e^{-(2\sigma-1/20)vr}$. Finally $\int_0^\infty e^{-2a\sqrt z}\dd z=1/(2a^2)$ for $\Re a>0$, proving \eqref{asD}.
+
+Consequently the integral
+\begin{equation}\label{invm}
+ m(y)=\frac1{2\pi}\int_{\R} e^{(\sigma+iv)y}D(\sigma+iv)\dd v
+\end{equation}
+is independent of $\sigma\ge3/2$, defines a real $C^1$ function, and vanishes for $y\le0$ by shifting right. The same decay on closed strips $1<\sigma_1\le\sigma\le3/2$ follows from the imaginary-ray argument for $|v|$ large. This permits use of every $\sigma>1$, and Fourier inversion gives $\int_0^\infty e^{-py}m(y)\dd y=D(p)$ for $p>1$. In fact $m,m'=O_\sigma(e^{\sigma y})$ for every $\sigma>1$. Taking $\sigma=1/y$ in \eqref{invm} and its derivative, and rescaling $v$ by $1/y$, gives the two equivalents in Theorem~\ref{example} by dominated convergence and inversion of $p^{-3}$ and $p^{-2}$.
+
+\subsection{The sign of the inverse derivative}
+The key property of the payoff is
+\begin{equation}\label{posder}
+ m'(y)>0\qquad (y>0).
+\end{equation}
+We prove it in three ranges. Throughout, the inversion integral for $m'$ has transform $pD(p)$. With $b(ir)=a_r+i h_r$, the rotated integrand without its differential has modulus
+\[
+ e^{-\sigma a_r-v(2\sigma r+h_r)} .
+\]
+In addition to \eqref{lated} we shall use
+\begin{equation}\label{hs}
+ h_r\ge .8\sqrt r\quad(0<r\le .05),\qquad
+ h_r\ge 1.5\sqrt r\quad(0<r\le .004),
+\end{equation}
+which follow from the profile estimates in Appendix~\ref{cert}.
+
+\smallskip
+\noindent\emph{Large arguments.}
+Replacing the boundary by $B$ gives
+\[
+ D_B(p)=\frac{e^{-Bp}}{p(p^2-1)},\qquad
+ m'_B(y)=\ind_{\{y>B\}}\sinh(y-B).
+\]
+Move the inversion line for $p(D-D_B)$ to $\sigma=.4$. The difference extends through the positive real axis, by \eqref{deltabound} in the real-time integral. On the horizontal pieces the proof of \eqref{asD} still applies for large $|v|$, since $2\sigma>1/20$. We will bound $e^{-.4y}|m'(y)-m'_B(y)|$ by integrating over $v>0$ and dividing by $\pi$.
+
+On $0<v<1$ integrate the exponential along the segment between $B$ and $b(-ir)$. The factor $|p|$ is less than $1.08$ and the modulus of the exponential is at most $e^{-.75vr}$. By the bounds $.78,.2,.12/\sqrt r$ for $|b(ir)-B|$ on $(0,1],[1,16],[16,\infty)$, respectively, the contribution is at most
+\[
+ \frac{1.08}{\pi}\left(.78+\frac{.2\log 16}{.75}
+                   +\frac{.12}{.75}\frac2{4}\right)<.56 .
+\]
+For $v\ge1$ the term $pD_B$ costs at most $1/\pi$ by comparison with $v^{-2}$. The other term costs at most
+\[
+ \frac1\pi\int_0^\infty\frac{e^{-(.8r+h_r)}}{.8r+h_r}\dd r
+ \le \frac1\pi\left(\frac{2\sqrt{.05}}{.8}
+       +\frac{\log 20}{.75}+\frac{e^{-.75}}{.75^2}\right)<1.72
+\]
+by splitting at $.05$ and $1$. Since $e^{-.4y}\sinh(y-B)$ exceeds $2.75$ at $y=4$ and increases thereafter, this proves \eqref{posder} on $[4,\infty)$.
+
+\smallskip
+\noindent\emph{Intermediate arguments.}
+For $.12\le y\le4$ use $\sigma=3/2$. Use the real ray for $0\le v\le .75$ and the rotated ray for $v>.75$. Put $\omega=1,-i$, respectively. The signed integral is
+\begin{equation}\label{signed}
+ e^{-1.5 y}m'(y)=\frac1\pi\Re\int_0^\infty e^{ivy}
+    \int_0^\infty\omega e^{-(p^2-1)\omega r-p b(\omega r)}\dd r\,\dd v .
+\end{equation}
+On $v\le96$, $e^{-22}\le r\le e^3$, Appendix~\ref{bounds} gives a sum with lower bound $.014$, allowing for the variation of $e^{ivy}$ within each interval. The error in replacing the remaining factors by their center values is less than $.007$. The tails in $r$ cost less than $.00001$ by the bounds $e^{-(11/16)r}$ on the real ray and $e^{-2.95vr}$ on the rotated ray. For $v>96$, write $d_r=3r+h_r$. By \eqref{hs} and \eqref{lated} the cost is bounded by
+\begin{align*}
+ \frac1\pi\int_0^\infty\frac{e^{-96d_r}}{d_r}\dd r
+ &\le \frac1\pi\left(
+ \frac{2}{96(1.5)^2}+\frac{2e^{-96\cdot .8\sqrt{.004}}}{96(.8)^2}
+ +\frac{e^{-96\cdot2.95\cdot .05}}{96(2.95)^2\cdot .05}\right)\\
+ &< .0031 .
+\end{align*}
+This proves strict positivity on the intermediate range.
+
+\smallskip
+\noindent\emph{Small arguments.}
+Replace $b(t)$ by $\gamma\sqrt t$ with $\gamma>0$. The resulting transform satisfies
+\[
+ pD_\gamma(p)=p^{-2}\int_0^\infty e^{-z-\gamma\sqrt z}e^{z/p^2}\dd z
+ \qquad(p>1).
+\]
+Expansion in nonnegative terms gives an inverse $m'_\gamma$ with
+\begin{equation}\label{refm}
+ m'_\gamma(y)\ge y I_0(\gamma),\qquad
+ I_0(\gamma)=\int_0^\infty e^{-z-\gamma\sqrt z}\dd z,\quad y>0 .
+\end{equation}
+Indeed the inverse of $p^{-2n-2}$ is $y^{2n+1}/(2n+1)!$ on $y>0$. The rotation and inversion arguments above apply to this reference as well, using its square-root growth for the rotation. The series for $pD_\gamma$ converges absolutely for $|p|>1$ and is $O(|p|^{-2})$ at infinity.
+
+Let $\sigma\ge12$, $u=\sigma\sqrt r$ and put
+\[
+ X_r=b(r)/\sqrt r,\qquad Y_r=b(ir)/\sqrt r,\qquad
+ Z_\theta=(1-\theta)Y_r+\theta\gamma\sqrt i,\qquad c_\theta=2u+\Im Z_\theta .
+\]
+Subtract on the real ray for $0\le v\le\sigma/2$ and on the rotated ray above this split. Integration along the segment between the two boundaries gives
+\begin{align}
+ \sigma e^{-\sigma y}|m'(y)-m'_\gamma(y)|
+ &\le \mathcal J(\sigma,\gamma):=\frac2\pi\int_0^\infty u(A+C)\dd u,\label{J}\\
+ A&=1.12 u |X_r-\gamma| e^{-(1-\sigma^{-2})u^2}
+ \int_0^{1/2}e^{h^2u^2}\dd h
+ \int_0^1 e^{-u((1-\theta)X_r+\theta\gamma)}\dd\theta,\nonumber\\
+ C&= |Y_r-\gamma\sqrt i|\int_0^1
+ \frac{e^{-u\Re Z_\theta-u c_\theta/2}}{c_\theta}
+ \left(1.12+\frac1{u c_\theta}\right)\dd\theta .\nonumber
+\end{align}
+Here $h=v/\sigma$ and $|p|/\sigma\le1.12$ for $h\le1/2$. For $h\ge1/2$ use $|p|/\sigma\le1.12+h-1/2$ and integrate in $h$. Positivity of $c_\theta$ follows from \eqref{lated}.
+
+Take $\sigma_j=12(4/3)^j$, $j=0,\ldots,224$, and $\gamma_j=2\sqrt{\log\sigma_j}$. Appendix~\ref{bounds} verifies
+\begin{equation}\label{strictcomp}
+ \mathcal J(\sigma_j,\gamma_j)<.26 I_0(\gamma_j).
+\end{equation}
+For $1.08\le x=\sigma_j y\le1.44$, we have $xe^{-x}>.34$, so \eqref{refm} suffices. These intervals meet at their endpoints and reach up to $.12$. Below the last interval take $\sigma=1/y$, $\gamma=2\sqrt{\log\sigma}$. Then $\log\sigma>66$, and the last estimate in Appendix~\ref{bounds} proves \eqref{posder} there too.
+
+\subsection{Dominance for every maturity}
+Let $f=g+m$, $U=\Eur_f$. Since $m$ vanishes at zero and satisfies \eqref{posder}, $f$ dominates at expiry. The proof of Theorem~\ref{test} from \eqref{candidate} gives $U=V$ throughout the continuation set. In particular $U_x(t,b(t))=g'(b(t))$. For $x>0$ differentiation under the integral gives
+\begin{equation}\label{tiltder}
+ U_x(t,x)-g'(x)=
+ \int_0^\infty K_t(x,y)m'(y)\dd y-
+ \int_{-\infty}^0 K_t(x,y)e^{-y}\dd y.
+\end{equation}
+We used $\Eur_{\exp(-\,\cdot)}(t,x)=e^{-x}$. For fixed $t$ multiply by $e^{x^2/(4t)}$. The only $x$-dependent factor inside either integral is now $e^{xy/(2t)}$. The first integral strictly increases and the second strictly decreases. Thus the right side of \eqref{tiltder} is positive for $x>b(t)$. Integrating from $b(t)$ proves $U(t,x)>g(x)$ in the interior of the exercise set for every $t>0$. This proves Theorem~\ref{example} subject to the boundary construction and the estimates below.
+
+\begin{corollary}\label{stockform}
+At $k=1$ the representing payoff in the original units is $K f(\log(K/S))$ for $S>0$. In normalized coordinates it satisfies
+\[
+ f(y)=e^y/4+O(e^{.4y})\qquad (y\to\infty).
+\]
+For each fixed $T>0$, with $\Eur_f(0,x)=f(x)$, one has
+\[
+ \min_{0\le t\le T}\Eur_f(t,x)=g(x)
+ \quad\Longleftrightarrow\quad x\le b(T).
+\]
+Even allowing all $t\ge0$, the infimum is strictly larger than $g(x)$ for $x>B$.
+\end{corollary}
+\begin{proof}
+Integrate $|m'-m'_B|\le 2.60e^{.4 y}$ from the large-argument estimate, using $.56+1/\pi+1.72<2.60$. This gives the claimed expansion and a global bound $|f(y)-e^y/4|\le C e^{.4y}$. In particular the payoff is unbounded as $S$ tends to zero but has finite prices at every positive stock price and finite maturity. The exponential $e^y/4$ is invariant under the discounted semigroup, so
+\[
+ |\Eur_f(t,x)-e^x/4|\le C e^{.4x-.84t}.
+\]
+For $x\le0$ use $t=0$. For $0<x\le b(T)$ use a time at which $b(t)=x$. For $x>b(T)$ strict inequality holds throughout the compact interval, including zero. Finally $e^x/4>g(x)$ for $x>B$. Convergence at infinity and the compact-interval conclusion give the last assertion.
+\end{proof}
+
+Thus the full-space lower envelope used to construct an embedded payoff in \cite{JM1} is a different requirement. Here its equality set on a fixed horizon is exactly the closure of the spatial projection of the continuation set.
+
+\section{Construction of the boundary in complex time}\label{fixed}
+
+We work in the closed right half-plane. The formula at the center of the construction is the smooth-fit equation itself. For a possible boundary $\beta$ define
+\begin{align}
+ \mathcal T\beta(t)&=\beta(t)-2\bigg[
+ \int_0^t\frac{\exp(-u-(\beta(t)-\beta(t-u))^2/(4u))}{\sqrt{4\pi u}}\dd u
+\nonumber\\[-2pt]
+ &\hspace{26mm} - e^{-\beta(t)}\Phi\left(\frac{2t-\beta(t)}{\sqrt{2t}}\right)\bigg].
+ \label{map}
+\end{align}
+The segment from $0$ to $t$ is used. No values of the unknown function in the left half-plane occur. Below, a dot denotes the derivative $t\partial_t$ or the corresponding radial derivative $r\partial_r$ on a ray.
+
+\subsection{A compact invariant set}
+Put $r_0=e^6/(4\pi)$, $\ell=-\tfrac12\log(4\pi r)$ and
+\[
+ e(r)=\frac{.003}{(1+\max(\ell,0))^{3/2}\max(1,\sqrt r)},\qquad
+ d(r)=6(1+r)e(r).
+\]
+Use functions $\beta=b_*+\psi$ with real symmetry. Here $\psi$ is holomorphic in the open half-plane, continuous on its closure, bounded, with limit zero at zero and infinity. On the imaginary axis require local Lipschitz regularity away from zero and the bounds
+\begin{align}
+ |\eta(ir)|\le e(r),\qquad |\dot\eta(ir)|&\le d(r),
+ \qquad \eta(t)=\frac{\beta(t)-b_*(t)}{2\sqrt t},\quad 0<r\le r_0,\label{ball1}\\
+ |\beta(ir)-B|\le .12/\sqrt r,\qquad
+ |(\mathrm d/\mathrm d r)\beta(ir)|&\le .5/\sqrt r,\quad r\ge16 .\label{ball2}
+\end{align}
+Derivative conditions hold almost everywhere. This set is convex. The bounds on $b_*$ verified in Appendix~\ref{cert} imply that $b_*$ belongs to it. They also show that \eqref{ball1} implies \eqref{ball2} on the overlap and that \eqref{lated} holds for $\beta$.
+
+We give details on the function space to avoid assuming that a complex solution of a free-boundary equation exists. In the uniform norm on the closed half-plane the set of differences $\psi$ is compact. On the imaginary axis this follows by equicontinuity on compact subintervals, the two end bounds and closure of Lipschitz inequalities under uniform limits. In the interior use the maximum principle for bounded holomorphic functions. The same principle applied with the analytic weights $(1+X)^{3/2}/\sqrt t$ and $\sqrt t$ gives
+\[
+ |\psi(t)|\le C\min\left\{\frac{\sqrt{|t|}}{(1+|X|)^{3/2}},
+                       \frac1{\sqrt{|t|}}\right\}.
+\]
+Here and below for polynomial growth at the two ends one may first multiply by $\exp[-\epsilon(t^{1/2}+t^{-1/2})]$ and let $\epsilon\downarrow0$. In particular $\beta(t)^2/(4t)=-\tfrac12\log(4\pi t)+o(1)$ at zero. The unweighted bound on $\psi/\sqrt t$ is $.006$ by \eqref{ball1}, \eqref{ball2} and $|b_*(ir)-B|\le .04/\sqrt r$ for $r\ge r_0$.
+
+For use in the segment integral, differences of $\psi$ on each ray satisfy uniform local Lipschitz estimates up to the edge. For instance apply the preceding weighted maximum principle to
+$(\psi((1+h)t)-\psi(t))/h$, $0<h<1/2$, with the weight $(1+X)^{3/2}/(\sqrt t)$ at zero and $1/\sqrt t$ at infinity. This gives $|\dot\psi|\le C\sqrt{|t|}/(1+|X|)^{3/2}$ throughout. In particular the integrand in \eqref{map} is locally bounded by a constant times $|u|^{-1/2}$. For clarity, at small $|t|$ the jump of $\beta$ divided by $2\sqrt u$ is
+\[
+ \frac{\sqrt q}{1+\sqrt{1-q}}\sqrt{-\tfrac12\log(4\pi t)}
+     +O\left(\frac{\sqrt q}{\sqrt{|\log |t||}}\right),\qquad q=u/t\in[0,1].
+\]
+This follows from the bound on $\dot\psi$, the formula for $b_*$ and boundedness of $h|\log h|/(1-h)$ for $0<h<1$. At large $|t|$, for $|u|\le |t|/2$ use $|\beta(t)-\beta(t-u)|\le C|u|/\sqrt{|t|}$, and for the remaining segment use boundedness. These facts justify holomorphy, boundary continuity away from the ends and at most polynomial growth of the integral and the map. The terminal normal term has the same property by the error function bounds below. The map is continuous on compact subsets away from the ends, by dominated convergence. Once the bounds \eqref{ball1}--\eqref{ball2} for its output on the axis are shown, the weighted maximum principle also gives uniform end bounds on the output, hence continuity in the stated norm.
+
+\subsection{The finite and small radii}
+In this subsection $t=ir$. Set $w=b_*(t)/(2\sqrt t)$, $a=\sqrt t$, and in the integral put
+\[
+ q=\frac{4v^2}{(1+v^2)^2},\quad h=\sqrt{1-q}=\frac{1-v^2}{1+v^2},\qquad
+ X_0=\frac{w(t)-h w(h^2t)}{\sqrt q}=vU,\qquad 0<v<1 .
+\]
+The symbol $U$ here denotes this quotient divided by $v$. Define
+\[
+ G=\frac{2(1-v^2)}{\sqrt\pi(1+v^2)^2}e^{-tq-X_0^2},\quad
+ M=\frac{e^{-t-w^2}}{2\sqrt\pi a},\quad
+ F(w)=e^{-2aw}\frac{\operatorname{erfc}(w-a)}{2a}.
+\]
+In these variables the bracket of \eqref{map} divided by $\sqrt t$ is
+$R=\int_0^1 G\dd v-F(w)$ at the model. Write
+\[
+ L_0=1+2\int_0^1 G X_0/\sqrt q\dd v-2M-2aF,\qquad
+ K=G(1-v^2)U .
+\]
+Indeed $F_w=-2a F-2M$. The output correction, divided by $2\sqrt t$, is
+\begin{equation}\label{expansion}
+ -R+L_0\eta(t)-\int_0^1 K\eta(h^2t)\dd v+\mathcal R .
+\end{equation}
+The remainder is quadratic. We use the following bounds, with the details of the finite arithmetic and endpoint estimates given in Appendix~\ref{cert}. In the table, the two entries in a pair apply respectively to the absolute value divided by $e$ and the absolute dotted derivative divided by $d$.
+\[
+\begin{array}{c|cc}
+ & -3\le\ell\le8 &8\le\ell\le20480\\ \hline
+ -R+L_0\eta & (.02,.02) & (.19,.19)/\ell\\
+ -\int K\eta+\mathcal R &(.95,.95)&
+ (1-.45/\ell,\,1-.45/\ell)
+\end{array}
+\]
+For $\ell\ge20480$ the first pair is bounded by $(.60,.02)/\ell$ and the second by $(1-.90/\ell,1-.45/\ell)$. Thus the output satisfies \eqref{ball1}.
+
+\subsection{Large radii}
+Here $r\ge r_0>32$. Put $z=\beta(ir)$ and $\Delta(u)=z-\beta(i(r-u))$. After subtracting the integral with zero jump, the output minus $B$ is
+\begin{align*}
+ &z-B+e^{B-z}-1+J(t,z)\\
+ &\hspace{5mm}-\frac{\sqrt i}{\sqrt\pi}
+ \int_0^r e^{-iu}u^{-1/2}
+       \big(e^{i\Delta(u)^2/(4u)}-1\big)\dd u,\\
+ J(t,z)&=\operatorname{erfc}(\sqrt t)-e^{-z}
+                \operatorname{erfc}(\sqrt t-z/(2\sqrt t)).
+\end{align*}
+We include bounds with slack to show that the imaginary-time tail is controlled despite lack of exponential damping. The first term $z-B+e^{B-z}-1$ is bounded by $.008/r$ and its radial derivative by $.063/r$. For $|z|\le.72$ one has
+\[
+ |J(ir,z)|\le .9 r^{-3/2},\qquad
+ \left|\frac{\dd}{\dd r}J(ir,\beta(ir))\right|\le 4 r^{-3/2}.
+\]
+Indeed $e^t J_z$ equals $e^{-z^2/(4t)}/\sqrt{\pi t}$ times
+\[
+ 2\sqrt t\int_0^\infty e^{-2(\sqrt t-z/(2\sqrt t))x-x^2}\dd x-1 .
+\]
+Replace $e^{-x^2}$ by one with error at most $x^2$. This bounds the last display by $|z|/(2|t|-|z|)+\sqrt{|t|}/(2(\Re(\sqrt t-z/(2\sqrt t)))^3)$. Integrate in $z$ and use Cauchy's estimate on $|t-ir|\le r/4$ for $e^t J$, then differentiate the factor $e^{-t}$.
+
+For the integral including its prefactor, $u\le r/2$ gives
+$|\Delta|\le\min(.30,.71u)/\sqrt r$, $|\partial_r\Delta|\le1.21/\sqrt r$ at fixed $u$. Thus its absolute contribution is at most $.06/r$ and the derivative contribution at most $.66/r$, excluding moving endpoints. Use $|e^\zeta-1|\le |\zeta|e^{|\zeta|}$ and integrate the minimum explicitly. For $u\ge r/2$ use $p=r-u$ as integration variable. We have $|\Delta|\le .81$ and
+\[
+ \int_0^{r/2}|z-\beta(ip)|^2\dd p
+ \le 2.5+.03\log(r/32)
+\]
+by \eqref{ball2} and the bounds $.78$ on $[0,1]$ and $.2$ on $[1,16]$ for $|\beta(ip)-B|$. The contribution in absolute value is bounded by $A=.41r^{-3/2}(2.5+.03\log(r/32))$. At fixed $p$ the derivative contributes at most $1.1 A+.18/r$ by differentiating the phase, power and jump. Both moving endpoints together cost at most $.04/r$ since at $u=r/2$ the jump is at most $.30/\sqrt r$. Adding these estimates gives \eqref{ball2} on this range.
+
+\subsection{Identification}
+Schauder's fixed point theorem gives a fixed point $\beta$. It is real on the positive axis. The lower bound $b_*(r)>.006\sqrt r$ for $r\le r_0$ is verified below. For larger real times positivity follows, for example, by applying the Poisson formula to $\Re\beta$ using \eqref{lated} and strict positivity on a part of the axis. This latter argument in fact applies for all $r$.
+
+For real times insert $\beta$ in place of $b$ in \eqref{premium}, and denote the resulting function by $A(t,x)$. Then $A_x(t,\beta(t))=g'(\beta(t))$ by \eqref{map}, and $A-g$ solves the homogeneous discounted heat equation on the right with zero normal derivative and zero initial data. It vanishes there by the maximum principle. One may start at positive time $\epsilon$ and let $\epsilon$ decrease to zero using uniform convergence to $g$ and the boundary point lemma on the smooth moving domain. Thus $A_t$ has zero left boundary trace by smooth fit and value matching. In the left domain $A_t$ is caloric with discount and is nonnegative. Indeed its formula on the line away from the boundary is
+\[
+ e^{-t}\varphi_t(x)-\int_0^t e^{-(t-s)}
+ \varphi_{t-s}(x-\beta(s))\beta'(s)\dd s,\qquad
+ \varphi_t(x)=e^{-x^2/(4t)}/\sqrt{4\pi t}.
+\]
+The negative part at $\epsilon$ has $L^1$ norm at most $\int_0^\epsilon|\beta'|=o(1)$. Comparison with its free heat evolution gives the assertion. Positivity in the interior follows by the strong maximum principle since the first Gaussian has nonvanishing mass on the left as $t\downarrow0$. Hence $A\ge g$ and $A>g$ to the left, by integrating in time. The equation $(\partial_t-L)A=\ind_{\{x\ge\beta(t)\}}$ makes the discounted process a supermartingale and a martingale up to contact. Optional sampling gives $A=V$, which proves Lemma~\ref{complexb}.
+
+
+\section{An interval of positive examples}\label{stable}
+
+\begin{theorem}\label{open}
+There is an $\epsilon>0$ such that for every $k>0$ with $|k-1|<\epsilon$ a single continuous European payoff $f_k$ represents the put at all maturities. It vanishes on $(-\infty,0]$, $(f_k-g)'$ is strictly positive on $(0,\infty)$, and $\Eur_{f_k}(t,x)>g(x)$ for $x>b(t)$, $t>0$. In the notation of Section~\ref{oscillate}, $f_k(x)\sim h(x)$ as $x\to\infty$.
+\end{theorem}
+
+The estimates at the symmetric point have strict margins. Two issues prevent a direct appeal to continuity on a compact set. Time ranges over an unbounded sector with a logarithmic singularity at zero, and the derivative whose sign is needed vanishes at one end of the state interval. We give the perturbation argument at both ends. No new finite computations are needed.
+
+\subsection{A boundary equation with quadratic dependence on the jump}
+In this section use $z=cx$, replace time by $c^2t$ (again called $t$), and put
+\[
+ a=\frac{1-k}{1+k},\quad \kappa=1-a^2,\quad
+ g_a(z)=(1-e^{-(1+a)z})^+,\qquad
+ B_a=\frac{\log(2/(1-a))}{1+a}.
+\]
+Thus the generator with discount is $\partial_{zz}+2a\partial_z-\kappa$ and the perpetual boundary is $B_a$. Write
+\[
+ L_u=\frac{e^{-u}}{\sqrt{4\pi u}},\qquad
+ K^a_u(z,y)=L_u e^{-(z-y)^2/(4u)-a(z-y)} .
+\]
+For a trial positive real boundary $\beta$, define $A$ by the early exercise premium formula in these variables, with source $\kappa\ind_{[\beta(t),\infty)}$. The generator applied to $g_a$ is $(1+a)\delta_0-\kappa\ind_{(0,\infty)}$. Hence
+\begin{equation}\label{differencea}
+ \frac{A(t,z)-g_a(z)}{\kappa}
+ =\int_0^t\left[\frac{K^a_u(z,0)}{1-a}
+              -\int_0^{\beta(t-u)}K^a_u(z,y)\dd y\right]\dd u .
+\end{equation}
+Use $(\partial_z+a)(A-g_a)=0$ at $z=\beta(t)$. This combination replaces the kernel by $(y-z)K^a_u(z,y)/(2u)$, so that the contribution from a change of the integration boundary starts at second order in the jump. Define
+\begin{align*}
+ \Phi_\pm(t,z)&=\Phi((\pm 2t-z)/\sqrt{2t}),\\
+ J(t,z)&=\tfrac12(e^{-z}\Phi_+(t,z)-e^z\Phi_-(t,z)),\\
+ T(t,z)&=\tfrac12(e^{-z}\Phi_+(t,z)+e^z\Phi_-(t,z)),\\
+ H_a(u,D)&=\int_0^D e^{-a s}\frac{s}{2u}e^{-s^2/(4u)}\dd s,\qquad
+ C_a(t,z)=\int_0^z e^{-a s}T(t,s)\dd s-\frac{e^{-az}}{1-a}T(t,z).
+\end{align*}
+Here $J,T$ are local notation. For $t,z>0$, $J=\int_0^t L_u e^{-z^2/(4u)}\dd u$ and $T=-J_z$, by differentiation. With $\Delta=\beta(t)-\beta(t-u)$ the resulting map is
+\begin{equation}\label{amap}
+ \mathcal T_a\beta(t)=\beta(t)-2\left[C_a(t,\beta(t))-
+                 \int_0^t L_u H_a(u,\Delta)\dd u\right].
+\end{equation}
+Indeed the inner integral after differentiation of \eqref{differencea} gives $H_a(u,z)-H_a(u,\Delta)$ at $z=\beta(t)$. These formulas extend to complex time along the same segments as before. At $a=0$, $H_0(u,D)=1-e^{-D^2/(4u)}$ and $C_0=J(t,0)-e^{-z}\Phi_+(t,z)$, recovering \eqref{map} exactly.
+
+\subsection{Uniform bounds near the symmetric parameter}
+For small real $a$ use as center $b_{*,a}$ the profile \eqref{model} with $B$ replaced throughout by $B_a$ and $W(X)$ by $W(X-\log(1-a))$. The finite set of poles stays off the translated half-strip for all sufficiently small $|a|$. Let
+\[
+ t^\#=(1-a)^2t,\quad r^\#=(1-a)^2r,\quad
+ w_a(t)=b_{*,a}(t)/(2\sqrt t).
+\]
+Use the set \eqref{ball1}--\eqref{ball2} with this center, $B_a$ in place of $B$ and $e(r^\#), d(r^\#)$ in place of $e(r),d(r)$, keeping both cutoff radii fixed. The weights are uniformly equivalent to the old ones, with ratios $1+O(|a|)$ since their logarithms are Lipschitz in $\log r$.
+
+The two conditions on the overlap, membership of the center, and the inequalities
+\begin{equation}\label{familysigns}
+ \Re\beta(ir)\ge0,\qquad \Im\beta(ir)\ge-r/20,\qquad
+ |\beta(ir)-B_a|\le
+ \begin{cases}.78&0<r\le1,\\ .2&1\le r\le16\end{cases}
+\end{equation}
+persist. On compact subintervals this follows from the strict profile bounds in Appendix~\ref{cert} for the entire allowed perturbation. At infinity $b_{*,a}(ir)-B_a$ and its ordinary radial derivative are $O(1/r)$ uniformly by the profile formula. At zero, uniformly in the closed half-plane,
+\begin{equation}\label{smalluniform}
+ w_a(t)=w_0(t^\#)+O(\sqrt{|t|}),\qquad
+ \frac{\beta(t)^2}{4t}=-\tfrac12\log(4\pi t^\#)+o(1).
+\end{equation}
+The first estimate holds also after a dotted derivative. Indeed the arguments of $W$ differ by $\tfrac12\log((1+t)/(1+t^\#))=O(|t|)$, and the terms involving $B_a$ in $w_a$ are $O(\sqrt{|t|})$. The second estimate follows as in Section~\ref{fixed} from the weighted maximum principle. These estimates and the positive branch of the profile imply the signs at the small end. At the large end use \eqref{ball2}.
+
+We check invariance for \eqref{amap}. All bounds in the next three paragraphs are uniform over the input set.
+
+\smallskip
+\noindent\emph{Small radii.}
+For the comparison at $t=ir$, use the zero-parameter input at $t^\#$ whose correction in the $w$ coordinate is $\eta^\#(s^\#)=\eta(s)$ for the whole past segment $s\in[0,t]$. This is allowed by the weights, including their dotted derivative bounds. The estimates of Section~\ref{fixed} for small radii use only that segment. For $\ell^\#=-\frac12\log(4\pi r^\#)\ge20480$ they leave at least $.25/\ell^\#$ of each normalized budget unused.
+
+We claim that the difference between the two output corrections in the $w$ coordinate, and its dotted derivative, are
+\begin{equation}\label{comparezero}
+ O\big(\sqrt r\,(1+\ell)^N\big)
+\end{equation}
+for some fixed $N$. We detail the estimates since a perturbation of constant size in this comparison would lose the margin. Write $u=tq$, $0<q<1$, and $Z=\Delta/(2\sqrt u)$. The memory term divided by $\sqrt t$ is integrated against $\dd q/\sqrt{4\pi q}$ with integrand
+\[
+ e^{-tq}\int_0^Z 2v e^{-v^2-2a\sqrt{tq}\,v}\dd v .
+\]
+Both $Z$ and $Z^\#$ are $O(\sqrt q\,(1+\ell)^N)$ with dotted derivatives $O(q^{-1/2}(1+\ell)^N)$. Their difference is $O(\sqrt{rq})$ with dotted derivative $O(\sqrt{r/q})$. For the difference use the first estimate of \eqref{smalluniform} and its derivative on the segment, integrating the derivative for $q<1/2$. For the arguments themselves use the jump estimate of Section~\ref{fixed}. It also gives $\Re(v^2)\ge-C$ on the segments from zero to either endpoint and between them. The exponential is therefore bounded. In the dotted derivative the endpoint factor $2Z$ absorbs $q^{-1/2}$. Subtraction, using $|e^{-2a\sqrt{tq}\,v}-1|\le C\sqrt{rq}|v|$, proves \eqref{comparezero} for this term.
+
+For the local term, integration by parts gives
+\begin{align*}
+ J(t,0)-C_a(t,z)
+ &=\frac{e^{-az}}{1-a}(J+T)(t,z)
+    -\frac{a e^{-az}}{1-a}J(t,z)+a\int_0^z e^{-as}J(t,s)\dd s .
+\end{align*}
+Put $w=z/(2\sqrt t)=w_a+\eta$. The two expressions $e^{\mp z}\Phi_\pm$ are respectively
+$\frac12e^{-w^2-t}\operatorname{erfcx}(w\mp\sqrt t)$.
+The function $\operatorname{erfcx}$ and its first two derivatives are bounded on $\Re v\ge-1$ by its integral representation. At the endpoint $e^{-w^2}=O(\sqrt r)$, so $J(t,z)=O(r)$ by subtraction, while $J(t,\theta z)=O(\sqrt r)$ for $0\le\theta\le1$. Dotted derivatives obey the same estimates up to polynomial factors in $1+\ell$. In the leading term division by $(1-a)\sqrt t$ is division by $\sqrt{t^\#}$. The two $w$ arguments differ by $O(\sqrt r)$, also after a dotted derivative, and on the segment between them $|e^{-w^2}|\le C\sqrt r$. The mean value bound thus gives \eqref{comparezero} for the leading term after division by $\sqrt t$. Finally $J(t,0)/\sqrt t=1/\sqrt\pi+O(r)$ with the corresponding differentiated estimate. This proves the claim. Since \eqref{comparezero} is $o(e(r^\#)/\ell^\#)$, invariance holds below a fixed positive radius for all sufficiently small $|a|$.
+
+\smallskip
+\noindent\emph{Bounded radii away from zero.}
+On the remaining compact interval up to $r_0$, compare at the same time with zero-parameter correction $\eta/(1+C|a|)$, where $C$ is chosen by the weight ratios. The values and dotted derivatives of the output corrections differ by $O(|a|)$, almost everywhere for the derivatives. To see uniformity, the differences of the input boundaries and of their dotted derivatives along the whole past segment are $O(|a|)$ by the explicit profile and weights. In $Z$ the difference is $O(|a|\sqrt q)$ by radial Lipschitz continuity on the recent half of the segment. The dotted difference is $O(|a|/\sqrt q)$. The same endpoint factor as above now gives the assertion by integration. The local terms are smooth on a compact set. On this interval the margins in Section~\ref{fixed} have a strictly positive lower bound, so the output satisfies the new bounds after a further reduction in $|a|$.
+
+\smallskip
+\noindent\emph{Large radii.}
+For $r\ge r_0$ take $z=\beta(ir)$, so $|z|\le .72$ for sufficiently small $|a|$. Replacing $T(t,z)$ in $C_a$ by $e^{-z}/2$ gives
+\[
+ C_{a,\infty}(z)=\frac{1-e^{-(1+a)(z-B_a)}}{2(1+a)}.
+\]
+In particular $z-B_a-2C_{a,\infty}(z)$ is quadratic at $B_a$. Its bounds in Section~\ref{fixed} for the value and ordinary radial derivative persist with an additional $O(|a|/r)$, by expansion in $z-B_a$. The change from $a=0$ in $C_a-C_{a,\infty}$ at the same $z$ costs $O(|a|r^{-3/2})$, also after a radial derivative. Indeed
+\[
+ e^{-z}/2-T(t,z)=\int_{t}^{t+\infty}
+ L_u\,\frac{z}{2u}\, e^{-z^2/(4u)}\dd u .
+\]
+This is first true for positive real $t,z$ and extends by analyticity using the horizontal ray. The integral and its first $z,t$ derivatives are $O(r^{-3/2})$ for $t=ir$, $|z|\le .72$.
+
+In the memory integral, with $u$ now a positive real radial variable, use
+\[
+ |H_a(iu,\Delta)-H_0(iu,\Delta)|
+ \le C |a|\,|\Delta|^3/u .
+\]
+Here $|\Delta|$ and $|\Delta|^2/u$ are bounded by the same jump estimates as in Section~\ref{fixed}. The bounds for derivatives in $\Delta$ and $u$ at fixed other argument are respectively $C|a||\Delta|^2/u$ and $C|a||\Delta|^3/u^2$, directly from the integral. On $u\le r/2$ use $|\Delta|\le C\min(u,1)/\sqrt r$ and $|\partial_r\Delta|\le C/\sqrt r$. On the other half use $p=r-u$ and $\int_0^{r/2}|\Delta|^2\dd p\le C(1+\log r)$, as before. Including the common kernel, the change in the integral and its ordinary derivative is $O(|a|/\sqrt r)$ uniformly, with the same bound for the moving endpoint terms. For the $H_0$ term the preceding numerical bounds apply unchanged with $B_a$ in place of $B$ since they only use the jump bounds and \eqref{familysigns}. At $a=0$ the sums of the bounds in the large-radius calculation, multiplied by $\sqrt r$, are less than $.08$ and $.35$ for the value and derivative, respectively. Thus \eqref{ball2} holds with $B_a$.
+
+\subsection{Identification and continuity}
+The compactness and continuity proof in Section~\ref{fixed} applies to this map. For the end growth needed there, the jump bounds give $|H_a(u,\Delta)|\le C|\Delta|^2/|u|$ whenever $\Re(\Delta^2/u)$ is bounded below and $\Delta$ is bounded, by integration along the segment. At zero use the same jump expansion with $t^\#$ in the logarithm, and the preceding $\operatorname{erfcx}$ estimates. At infinity the horizontal integral above applies throughout the closed half-plane with $|t|$ large. These bounds give at most polynomial growth before applying the weighted maximum principle. We obtain a fixed point, real and positive at positive times by \eqref{familysigns} and the Poisson formula.
+
+On the right of its graph $e^{az}(A-g_a)$ solves the heat equation with discount one and has zero normal derivative by \eqref{amap}. Its initial value is zero uniformly, since \eqref{differencea} after multiplication by $e^{az}$ involves the ordinary discounted heat kernel applied to sources supported in a common compact spatial interval, with bounded masses. It vanishes there by the maximum principle. Value matching and smooth fit follow. The time derivative in the left domain is
+\[
+ (1+a)K^a_t(z,0)-\kappa\int_0^t K^a_{t-s}(z,\beta(s))\beta'(s)\dd s.
+\]
+The heat potential in the second term is continuous across the graph at positive times by local boundedness of $\beta'$ and integrability at zero. As in Section~\ref{fixed}, the second term has $L^1$ norm $o(1)$ at time zero, whereas the first has positive limiting mass to the left. The same comparison and stopping argument identifies this boundary with the true one, denoted by $\beta_a$.
+
+In particular $\beta_a\to\beta_0$ uniformly on the closed half-plane as $a\to0$. Indeed along every sequence the compactness proof applies uniformly to the differences from the respective centers. The centers converge uniformly by their formulas and the end bounds. Each subsequential limit is a fixed point at zero by dominated convergence on the segments, and the identification on the real axis and the identity theorem determine that limit uniquely. Moreover
+\begin{equation}\label{atlarge}
+ 0\le B_a-\beta_a(t)\le C t^{-3/2}e^{-t}\qquad(t\ge1,\ t\text{ real})
+\end{equation}
+uniformly for small $|a|$. The reflection argument for \eqref{deltabound} applies in these variables. The perpetual curve is $g_a(B_a)e^{(1-a)(z-B_a)}$, its second derivative gap at $B_a$ is $\kappa$, and the weight $e^{az}$ gives exponent one at $-\infty$. These facts give uniform constants in that argument, using the uniform end bounds at $+\infty$ in time.
+
+\subsection{Persistence of the sign}
+In the scaled variables define
+\[
+ D_a^*(p)=\frac1p\int_0^\infty
+  e^{-((p+a)^2-1)t-p\beta_a(t)}\dd t,\qquad p>1-a .
+\]
+The superscript distinguishes this transform from the one indexed by time in Section~\ref{criterion}. We prove that its inverse $m_a$ satisfies $m_a'(y)>0$ for all $y>0$ if $|a|$ is sufficiently small. For $p=s+iv$, $s\ge1.5$, use the real ray when $0\le v\le s/2$, and the rotated ray otherwise. The rotated modulus is
+\[
+ \exp\{-s\Re\beta_a(ir)-v(2(s+a)r+\Im\beta_a(ir))\}.
+\]
+By \eqref{familysigns} and \eqref{smalluniform}, the proof of \eqref{asD} is uniform in $a$. Indeed the scaled exponent at $r=z/(|p|^2\log|p|)$ has the same limit up to a uniform $o(1)$, and the integrable bound near zero and the exponential tail bounds hold with common constants. This proves
+\[
+ D_a^*(p)=\frac{1+o(1)}{2p^3\log |p|},\qquad
+ m_a'(y)\sim\frac{y}{2\log(1/y)}\quad(y\downarrow0)
+\]
+uniformly, the second assertion by the same rescaling of the inversion line. Inversion and support on $[0,\infty)$ follow as in Section~\ref{positive}. On each compact subinterval of $(0,\infty)$, $m_a'\to m_0'$ uniformly, by inversion at $s=1.5$, uniform boundary convergence and the integrable bound for $pD_a^*$.
+
+Finally subtract the transform for the constant boundary $B_a$ and move the inversion line for the derivative to $\Re(p+a)=.4$. The subtracted integral extends across the intervening real segment by \eqref{atlarge}. On the new line it is bounded uniformly for $|v|\le .2$ by the real-time difference integral, since $.4^2-v^2\ge .12$. For $|v|\ge .2$ use the rotated difference on compact bands and the uniform $O(|v|^{-2})$ bound at infinity for the difference of the derivative transforms. For the latter the proof of \eqref{asD} uses only the rotated ray on this strip at large $|v|$, with $2\Re(p+a)-1/20\ge .75$. Thus
+\[
+ m_a'(y)=\ind_{\{y>B_a\}} e^{-a(y-B_a)}\sinh(y-B_a)
+                  +O(e^{(.4-a)y})
+\]
+with a common constant. The two endpoint estimates give strict positivity outside a fixed compact subinterval of $(0,\infty)$. On that interval use the positive minimum at $a=0$ proved in Section~\ref{positive} and uniform convergence. This completes the sign argument.
+
+\begin{proof}[Proof of Theorem~\ref{open}]
+Take $f_k(x)=g_a(cx)+\kappa m_a(cx)$. In the scaled variables the resolvent on $y\ge z$ at parameter $(p+a)^2-1$ is $e^{-p(y-z)}/(2(p+a))$. The proof of \eqref{candidate} therefore gives equality throughout the continuation set. In \eqref{tiltder} the positive density is now $\kappa m_a'$ on $y>0$ and the subtracted density is $(1+a)e^{-(1+a)y}$ on $y<0$. Multiplication by $e^{z^2/(4t)+az}$ leaves only $e^{zy/(2t)}$ depending on $z$ inside the two integrals. Smooth fit and the strict sign give dominance as before. Integrating the large-$y$ estimate and using $\kappa/(2(1-a))=g_a(B_a)$ proves the asserted equivalent. The intersection of the finitely many parameter neighborhoods used above contains a neighborhood of $k=1$.
+\end{proof}
+
+\appendix
+\section{Bounds for the complex smooth-fit equation}\label{cert}
+
+This appendix specifies the finite checks and the estimates used between the checked values. All decimals in the input are rational. The supplement uses real and complex balls in Arb via Python-FLINT. Neither floating-point optimization nor a discretized exercise rule is required to reproduce the checks.
+
+\begin{table}[ht]
+\caption{Data in \eqref{fit}. The third entry in the first row is $p_0$ and the sum begins on the second row.}\label{poles}
+\centering
+\begingroup\fontsize{7.6}{9.3}\selectfont
+\begin{tabular}{rrrr}
+$a_j$&$m_j$&$d_j$&$n_j$\\ \hline
+$0$&$0$&$1.36427415177008$&$0$\\
+$8.155549580384$&$9.3853195515044$&$-0.168848677151507$&$1.8929991609062$\\
+$3.7539498479716$&$7.1942239484016$&$-0.615810114551538$&$-20.8224739665657$\\
+$1.3024118794119$&$4.5339397721663$&$7.11837092425603$&$60.5528293074509$\\
+$0.49292695220002$&$2.9821371939806$&$8.74559116665557$&$-42.6296892985477$\\
+$-1.0243336090245$&$2.4904474776176$&$-14.1716866648663$&$3.93896753470715$\\
+$-0.25647348175769$&$0.0097362099412706$&$-0.00238177599864812$&$0.00941437419193834$\\
+$-0.087505736661442$&$0.0027771260983899$&$-0.00151594640856418$&$0.00872034205976334$\\
+$-0.020109112692985$&$0.0012255622250712$&$-0.000456258633308497$&$-0.00486396853047152$\\
+$-0.014338993225697$&$0.045886853438716$&$5.59957162678641\cdot10^{-6}$&$6.24973091800803\cdot10^{-6}$\\
+$-0.036$&$0$&$0.000712389386416259$&$0$\\
+$-0.012$&$0$&$-0.000271718986274489$&$0$\\
+$-0.004$&$0$&$-7.44386847268866\cdot10^{-6}$&$0$\\
+$-0.0015$&$0$&$-6.04552934076522\cdot10^{-6}$&$0$\\
+$-0.00043$&$0$&$-3.38191222721803\cdot10^{-7}$&$0$\\
+$-0.00012$&$0$&$-2.08408794775614\cdot10^{-7}$&$0$\\
+$-3\cdot10^{-5}$&$0$&$8.060460566367\cdot10^{-9}$&$0$\\
+$-8\cdot10^{-6}$&$0$&$-6.53901358060871\cdot10^{-9}$&$0$\\
+\end{tabular}
+\endgroup
+\end{table}
+
+\subsection{Profile estimates}
+Write $\lambda=-\tfrac12\log(4\pi t)$, so $\lambda=\ell-i\pi/4$ on $t=ir$. For continuation in this variable use $t=e^{-2\lambda}/(4\pi)$, $\sqrt t=e^{-\lambda}/(2\sqrt\pi)$ and $X=\lambda-s-1+\tfrac12\log(1+t)$ at small times. The following elementary bounds are used.
+\begin{enumerate}
+\item For $-4\le\ell\le16$, $t=ir e^{i\alpha}$, $|\alpha|\le1/4$, $|t|\le46$, $|\alpha t|\le4.4$, the bounds for $w=b_*/(2\sqrt t)$ are
+\[
+ |\dot w|<1.38,\quad |\Im w|<.85,\quad |w|<6,\quad |w^2-\ell|<13.
+\]
+One has $|w|<1$ if $|t|\ge1$, and $\Re w>.5$ if $\ell\ge1$.
+\item For $\Re\lambda=l\ge8$, $|\Im\lambda|\le .16l+1$,
+\begin{equation}\label{jet}
+ |w^2-\lambda|\le2/l,\quad |\dot w|\le.32/\sqrt l,\quad
+ |\ddot w|\le.24/l^{3/2}.
+\end{equation}
+The root has positive real part. On the imaginary time ray $\Re\dot w\le0$ and $|\Im\dot w|\le .025$ for $\ell\ge8$.
+\item On the two rays $t=r,ir$ one can use $|\dot w|\le .7$ up to $r_0$, and $.36$ in its place if $\ell\ge1$. On the real ray $b_*(r)>.006\sqrt r$ for $r\le r_0$. On the imaginary ray, allowing the whole error $2\sqrt r e(r)$, the real part of $\beta$ is positive, $\Im\beta\ge-r/20$ and $|\beta-B|\le.78$ for $0<r\le r_0$, improved to $.2$ for $r\ge1$. The two lower bounds in \eqref{hs} hold, and \eqref{ball2} holds on $[16,r_0]$ allowing also the error in the derivative in \eqref{ball1}. Finally $|b_*(ir)-B|\le.04/\sqrt r$ beyond $r_0$.
+\end{enumerate}
+
+For item 1 the file \texttt{sect.py} encloses the elementary expressions on subdivided rectangles in $(\ell,\alpha)$. Item 2 up to $l=128$ uses the factored difference of squares in \texttt{big.py}, and \texttt{sign.py} checks the sign. For $l\ge128$ the sum of the absolute values of the residues in the partial fractions is less than $285$, and $|X-a_j\pm i m_j|\ge l-8$. Thus $|P-p_0|\le285/(l-8)$, with $j!285/(l-8)^{j+1}$ for derivatives of order $j=1,2$. Inserting these in \eqref{model}, or expanding
+\[
+ W^2-\lambda=\tfrac12\log(1+t)+2v+(s/2+v)^2/x,\qquad
+ v=(g_2+(g_3+P/x)/x)/x,
+\]
+gives \eqref{jet} and $|\dot w+1/(4\sqrt\lambda)|\le 2 l^{-5/2}$ on this range. The error from $w-W$ and its first two dotted derivatives is at most $20 e^{-l}$ there. Item 3 uses \texttt{basic.py} on $-3\le\ell\le8$ and for $r_0\le r\le r_0 e^{17.99}$. The latter check includes $|w+2\dot w|<.5$ to verify the derivative condition for $b_*$. Beyond this upper endpoint use $|X|<10^{-9}$, $|W|<10$ and $|W'|<10^4$ directly in \eqref{model}. The last two bounds on this disk are also checked in \texttt{basic.py}. For $\ell\ge8$ use \eqref{jet}.
+
+\subsection{Linear term and quadrature}
+The two quantities with cancellation, $R$ and $L_0$, are computed separately from the positive bounds for the remainder. We verify
+\begin{equation}\label{target}
+ \frac{|R|+|\dot R|/[6(1+r)]}{e}<\frac{.18}{1+\max(\ell,0)},\qquad
+ |L_0|+\frac{|\dot L_0|}{6(1+r)}
+ <\frac{.001}{1+\max(\ell,0)}
+\end{equation}
+on $8\le\ell\le20480$. On $-3\le\ell\le8$ the right sides are $.012$ and $.001$ respectively. These estimates suffice for the first row of the table after \eqref{expansion}.
+
+Use $q=e^{2z}/(1+e^{2z})$, $h=\sqrt{1-q}$ for quadrature. The measure $G\dd v$ becomes $\sqrt q(1-q)e^{-tq-X_0^2}\dd z/\sqrt\pi$. For the integral in $L_0$ multiply this by $2X_0/\sqrt q$. The trapezoidal nodes are $z=j/76$, $-3220\le j\le1650$.
+
+Here are bounds for the truncation and discretization. In $|\Im z|\le.12$ we have $|\arg h^2|\le .24$ and $r|h|^2|\arg h^2|\le .065r$ by integrating the argument along a vertical segment. Thus the profile bounds apply also along the segment of log times from $t$ to $th^2$ for every real quadrature parameter $\ell$ used below. The segment stays within the angular restriction of item 1, since $r\le35$ and $r|\arg h^2|$ along that segment is multiplied by the corresponding radial contraction. More explicitly, $|\arg h^2|\le .24 q_{\rm re}/\cos^2(.12)$ with $q_{\rm re}=e^{2\Re z}/(1+e^{2\Re z})$. For the fraction $\theta$ of the segment use $\theta q_{\rm re}(1-q_{\rm re})^\theta\le 1/4$ for $0\le\theta\le1$.
+In the decomposition
+\[
+ X_0=\frac{\sqrt q}{1+h} w +\frac{h}{\sqrt q}(w-w(th^2))
+\]
+the second term has modulus less than $1.2$ since $\sup_{a>0}\log(1+a^2)/a<.81$. The first coefficient has modulus at most one and absolute argument at most $.12$ (use $e^z/(1+\sqrt{1+e^{2z}})$). These facts give $\Re X_0^2\ge-9$ by completing the square in $\Re w$. For $|X_0/\sqrt q|\le 200$ use $|w(t)|<150$ on the extended grids. Writing $a=e^{\Re z}$, the other term divided by $\sqrt q$ is bounded by
+\[
+ 1.38\sec(.12)\sqrt{1+a^2}\,\log(1+a^2)/a^2\le1.4 .
+\]
+Indeed integrate $(1+s e^{2i\Im z})^{-1}$ in $s$ from zero to $a^2$ to bound the logarithm, and use $\log x\le\sqrt x-1/\sqrt x$ for $x\ge1$. Also $|\Re(tq)|\le .063r$. On each edge of the strip the integral of $|\sqrt q(1-q)|/\sqrt\pi$ is at most $\sec(.12)^{3/2}/\sqrt\pi$, by comparison with the real axis. The sums of the two boundary integrals are less than $C=10^6$ for $R$ and $C=4\cdot10^8$ for $L_0$. The strip trapezoidal error bound, obtained by integrating against $(1-e^{\mp 2\pi i 76z})^{-1}$ on the two edges, is therefore at most $C/(e^{2\pi\cdot76\cdot .12}-1)$. On the omitted real tails use $\sqrt q(1-q)\le\min(e^z,e^{-2z})$, $|X_0|\le200\sqrt q$ on the left and $|\Im X_0|\le1$ on the right (there $h<4\cdot10^{-10}$). Including arithmetic and decimal storage, allowances $10^{-16}$ for $R$ and $10^{-12}$ for $L_0$ at each node suffice.
+
+For clarity, the interpolation check uses the following grids in $\ell$, each extended by thirty steps at both ends.
+\[
+\begin{array}{c|c|c}
+ \text{interval} & \text{step }H& \text{Cauchy radius}\\\hline
+ [-3,-2.5] & 1/900 & .04\\
+ {[-2.5,10]} & 1/400 & .09\\
+ {[a,2a]},\ a=10\cdot2^j,\quad 0\le j\le10 & a/360 & a/10
+\end{array}
+\]
+On disks of the indicated radii about points of the extended intervals, $|R|,|L_0|\le 10^{11}$. Indeed for the first two rows use item 1 along the real integration variable $v$, then item 2 at small past times. The error function factor satisfies $F=\sqrt\pi M\operatorname{erfcx}(w-\sqrt t)$ with $\operatorname{erfcx}(z)=e^{z^2}\operatorname{erfc}(z)$ of modulus at most one in the closed right half-plane. For a negative real part apply reflection and the bounds on $|w|$ in item 1. For the last row item 2 applies throughout. There $\Re X_0^2\ge0$ since $|X_0/v-w|\le .64/\sqrt{\Re\lambda}$ by \eqref{jet}. All these bounds include the extensions of the grids.
+
+Use the 61 nodes centered at the closest grid point, scaling their spacing to one. The interpolation remainder and its derivative in the scaled coordinate on $[-1/2,1/2]$ are at most $10^{-15}$ each. Indeed the nodal product divided by $(30!)^2$ has absolute value at most $1/2$ and derivative at most two. Bound the divided difference and its derivative by the supremum of derivatives of orders 61 and 62 divided by their factorials using the simplex integral formula (for the derivative the factor from the moving node cancels the factor 62). Apply Cauchy's estimate with radius at least $36H$. For the polynomial itself subtract the affine interpolant with central value and centered first difference. For the remaining terms at nodes $\pm j$ the absolute derivatives of the cardinal polynomials are bounded by
+\[
+ \frac{(30!)^2}{(30-j)!(30+j)!}
+ \left(\frac{2}{j-1/2}+\frac{1/2}{(j-1/2)^2}\right).
+\]
+This follows by differentiating the nodal product divided by the corresponding linear factor. Integrating the derivative bound over half a mesh step bounds the value. The files \texttt{grid.py} and \texttt{interpolate.py} implement these operations. The latter uses $|\dot R|=|\partial_\ell R|/2$ and likewise for $L_0$.
+
+
+\subsection{At the logarithmic endpoint}
+We supply details because a cutoff at a fixed small time would not suffice. Put $l=\Re\lambda$, $l\ge 19000$, $|\Im\lambda|\le .1l$. On this sector \eqref{model} and the preceding partial fraction estimates give
+\begin{equation}\label{asymw}
+ w^2=\lambda+\frac1{2\lambda}+\frac1{8\lambda^2}+E,\qquad |E|\le 2/l^3 .
+\end{equation}
+For instance, in the displayed expansion of $W^2-\lambda$ the coefficient of $\lambda^{-3}$ is $s^2/2+2s(2g_3+s g_2)+2p_0+s g_3+g_2^2$, of modulus less than $.68$. The remaining terms are bounded by $1000/l^4$ using the residue bound and $|x-\lambda|\le2.27$. Direct differentiation gives $|\partial_\lambda(w^2)-1|\le 1/l^2$ on this sector.
+
+Here are explicit error estimates for the cancellation in $R$. With $y=v^2\le .01$, put $H=(1-y)/(1+y)^2$, $p=\log((1+y)/(1-y))$ and $\alpha=(1-y)p/(2y)$. Then
+\[
+ U=w-\alpha\int_0^1\partial_\lambda w(\lambda+ap)\dd a,\qquad
+ |U^2-\lambda+\alpha-3/(4\lambda)|
+ \le 3 y/l+3/l^2 .
+\]
+Indeed $|\alpha-1|\le y$, $p\le2.01y$, $2w\partial_\lambda w=1+O(l^{-2})$ with constant one, and $|\partial_\lambda^2 w|\le .96/l^{3/2}$ by \eqref{jet}. Alternatively, using \eqref{asymw} in the difference of squares yields the same inequality. By Taylor expansion on $0\le y\le .01$,
+\[
+ \left| H e^{-y(U^2-\lambda)-tq}-
+   (1-2y+\tfrac32 y^2-\tfrac34 y/\lambda)\right|
+ \le 5 y^3+7 y^2/l+4 y/l^2.
+\]
+For the term independent of $\lambda^{-1}$, use
+$|\alpha-1+y|\le .34 y^2$ and
+$|H-(1-3y+5y^2)|\le7.2y^3$, or expand
+$\log H+y\alpha=-2y-y^2/2-\tfrac23y^3+O(4y^4)$.
+The tail $v\ge .1$ after multiplication by $e^{-\lambda v^2}$ is bounded using $\Re U^2\ge l-2$. Integrating the polynomial over $[0,\infty)$ against $2 e^{-\lambda v^2}\dd v/\sqrt\pi$ gives
+\[
+ \left|\sqrt\lambda\int_0^1 G\dd v-
+ \left(1-\lambda^{-1}+\tfrac34\lambda^{-2}\right)\right|\le 18/l^3.
+\]
+The moments after normalization are $1,1/(2\lambda),3/(4\lambda^2),15/(8\lambda^3)$. For $F$, integrate the first three terms of $e^{-z^2}$ against $2e^{-2(w-\sqrt t)z}\dd z$ on the positive real line, bounding the remainder by $z^6/6$. This gives
+\[
+ \left|\sqrt\lambda F-
+ (1-\lambda^{-1}+\tfrac34\lambda^{-2})\right|\le 10/l^3
+\]
+using $\sqrt\lambda/w=1-1/(4\lambda^2)+O(1/l^3)$ and $M=1-1/(2\lambda)+O(3/l^3)$. Similarly
+$|L_0|\le 50/l^2$: the integral subtracted from $2M$ in the local derivative has integrand $G(1+v^2)U$. In the preceding expansion use
+$|U/\sqrt\lambda-1+1/(2\lambda)|\le 2y/l+2/l^2$ on $y\le .01$. Its integral is $1-1/\lambda$ to within $40/l^2$. Applying Cauchy's estimate on radius $.04\ell$ at $\ell\ge20480$ to these bounds on $R,L_0$ proves the first-row bounds at the endpoint.
+
+\subsection{Bounds without cancellation}
+For use in Taylor remainders let $e=e(r)$, $d=d(r)$, and put
+\[
+ D_v=\min\{e+2d,e(1+v^2)/v^2\}.
+\]
+The perturbation of $X_0$ has modulus at most $vD_v$ and its dotted derivative has modulus at most $d/v$. To see this, use $h e(h^2r)\le e$, $d(h^2 r)\le d$, $-h\log h\le1-h$ and integrate $\dot\eta$. The function $U$ belongs to $w+2[0,1]\,\mathrm{co}\{\dot w(ip):0<p\le r\}$, where $\mathrm{co}$ denotes convex hull. Its dotted derivative has modulus at most $|\dot w|+2\sup_{p\le r}|\ddot w(ip)|$.
+
+Let $J$ bound $|G|$ throughout this perturbation segment. One can take
+\[
+ J=\frac{2(1-v^2)}{\sqrt\pi(1+v^2)^2}
+  \exp\left(v^2((\Im U)^2-(\Re U)^2+2|U|D_v+D_v^2)\right).
+\]
+Writing $Y=v(|U|+D_v)$, set $M_2=(2+4Y^2)J$, $M_3=(12Y+8Y^3)J$. These majorize the second and third derivatives in the Gaussian argument. For $F$ let $P_2,P_2'$ bound $|F_{ww}|,|\dot F_{ww}|$ on the perturbed segment, using
+\[
+ F_w=-2a F-2M,\quad F_{ww}=4tF+4(a+w)M,\quad
+ \dot F=-(1/2+aw)F+a M+F_w\dot w.
+\]
+In particular $|F|$ there is at most $(|F(w)|+2e\sup |M|)e^{2|a|e}$. The two bounds for the remainder in \eqref{expansion}, normalized as in the table, are
+\begin{align*}
+ &P_2 e/2+\int_0^1 M_2(vD_v)^2/(2e)\dd v,\\
+ &P_2 e+P'_2 e^2/(2d)+\int_0^1\left[
+ \frac{(rqM_2+M_3(v|\dot U|+d/v))(vD_v)^2}{2d}+M_2 D_v\right]\dd v .
+\end{align*}
+For the linear integral add respectively
+\[
+ \int_0^1 |K|\,\frac{e(h^2r)}{e}\dd v,\qquad
+ \int_0^1\left(|K|+|\dot K|\frac{e(h^2r)}d\right)\dd v .
+\]
+Use $e(h^2r)/e\le\min(1/h,\max(1,\sqrt r))$. The expression
+$J(1-v^2)(|\dot U|(1+2v^2|U|^2)+rq|U|)$ bounds $|\dot K|$.
+
+For $-3\le\ell\le8$ the file \texttt{medproof.py} uses cells of width $.01$ in $\ell$, taking interval hulls of profile jets computed on 8 subcells, increased to 48 for cell indices $-245$ through $-50$. The past hull for $\ell\ge8$ starts with $[-.115,0]+i[-.025,.025]$ and $|\ddot w|\le .011$. Upper sums over 96 equal subintervals of $[0,1]$ bound the two totals by $.920$ and $.933$.
+
+For $\ell\ge8$, \eqref{jet} gives
+\[
+ \Re U\ge\sqrt\ell-.78/\sqrt\ell,\qquad
+ |U|^2\le\ell+.4,\quad |\Im U|\le.58/\sqrt\ell,\quad
+ |\dot U|\le.38/\sqrt\ell .
+\]
+Use that the real part of $\dot w$ is nonpositive and $|\Im\dot w|\le .025$ (for the imaginary-part estimate one may also use the difference of $w^2$ at the two times as detailed below). In fact $\Im\dot w\le0$ for these times, and $|\Im\dot w|\le .12/\ell^{3/2}$, by the derivative bound checked with \texttt{sign.py}. Thus $|\Im U|\le(.786+2/\ell)/(2(\sqrt\ell-.14/\sqrt\ell))+.24/\ell^{3/2}$. In bounding $|U|^2$ one can use $|w|^2\le\ell+.30$ and the increment in the imaginary part. Since $(1-v^2)^2/(1+v^2)^2\le e^{-4v^2}$, the integral of $|K|$ is at most
+$\sqrt{(\ell+.4)/(\ell+2.38)}\le1-.78/\ell$. For the differentiated term one adds at most $.15/\ell$. Indeed, $e(h^2r)\le e$, $e/d\le1/6$, $q\le4v^2$, and
+\[
+ \frac16\int|\dot K|\dd v
+ \le \frac{.38}{6\ell}\left(2+\frac{.4}\ell\right)
+     +\frac{r\sqrt{\ell+.4}}{3\ell^{3/2}}.
+\]
+For the two remainder estimates use $D_v\le14e$, $Y\le v\sqrt{\ell+.5}$ and $J\le 2e^{-\ell v^2}/\sqrt\pi$. For the last inequality, $\Re U^2\ge\ell-1.56$ and $(1-v^2)/(1+v^2)^2\le e^{-2v^2}$. On the segment $w+\theta\eta$, $|M|\le1.30$, $|F|\le\sqrt\pi|M|$, and the dotted derivative of the argument is at most $.325/\sqrt\ell$. Differentiating $M$ gives $|\dot M|\le1.55$, whence $P_2\le 6\sqrt\ell$ and $P_2'\le10\sqrt\ell$. Integration gives $\int M_2\le4.2/\sqrt\ell$, $\int v^2M_2\le4.3/\ell^{3/2}$ and $\int v M_3\le14/\ell$. Substitution (using $v^3\le v$ for the third derivative) bounds each remainder by $.09/\ell$. For $\ell\ge20480$, the same estimates give $1-.98/\ell$ for the undifferentiated linear integral and remainders below $.04/\ell$. These inequalities give the second row and the endpoint bounds used after \eqref{expansion}.
+
+
+\section{Certification of the inverse derivative}\label{bounds}
+
+\subsection{The signed integral on the middle interval}
+Here are the center values, error estimates and finite comparisons for \eqref{signed}. The file \texttt{deriv.py} implements them. Divide $[-22,3]$ in $\log r$ into cells of width $H=1/125$. Use the ordinates $j/320$, $0\le j\le240$, as cell boundaries in the first $v$-band, and $.75\cdot 2^{j/150}$, $0\le j\le1050$, in the second. In each rectangle take $v$ at the arithmetic midpoint, write $d$ for its half-width, and take $r$ at the geometric midpoint. Put
+\[
+ t=\omega r,\quad p=1.5+iv,\quad b_0=b_*(t),\qquad z=-(p^2-1)t-pb_0 .
+\]
+In each $v$-cell form the complex number $S_v=(2dH/\pi)\sum_r t e^z$. The errors in $r$ and $b$ are bounded by
+\[
+ \delta_r=r(e^{H/2}-1),\qquad
+ \delta_b=(.006+.70H)\sqrt{r+\delta_r}+|b_0|(e^{H/4}-1).
+\]
+Indeed use \eqref{tube} and $|\dot w|\le.70$ on both rays for $r\le e^3$. The change in the exponent including the logarithm of the radial Jacobian is bounded by
+\[
+ \Delta=H/2+|p^2-1|\delta_r+(2|p|+d)d(r+\delta_r)
+          +d|b_0|+(|p|+d)\delta_b.
+\]
+Thus after retaining the phase $e^{ivy}$ separately the total error is bounded by
+\[
+ \sum_{v,r}\frac{2dH}{\pi}r e^{\Re z+\Delta}(1-e^{-\Delta}) < .007 .
+\]
+The two bands contribute less than $.0032$ and $.0034$ respectively. To pass to all $y$, put $P_1=\sum_v |S_v|d$ and $P_2=\sum_v |S_v|v$. We obtain $P_1<.00075$, $P_2<.25$, and for $y_j=j/200$, $24\le j\le800$,
+\[
+ \Re\sum_v S_v e^{ivy_j}-(y_j+.0025)P_1-.0025P_2>.014 .
+\]
+The two error terms bound the change in frequency within each cell at the true argument $y$ and the change in $y$ by at most $.0025$ at the center frequencies. This proves the bound used in \eqref{signed}.
+
+\subsection{Square-root comparisons}
+For each pair $(\sigma_j,\gamma_j)$ in Section~\ref{positive} enclose $u=\sigma_j e^{-\ell}/(2\sqrt\pi)$. The finite sum includes every cell meeting $10^{-9}\le u\le8$. For $j<8$ use width $1/240$ on $[-3,26]$, and for $8\le j\le224$ use width $1/48$ on $[-3,98]$. On a cell of width $1/n$ with midpoint $a$, set $r_{\rm mid}=e^{-2a}/(4\pi)$. Enclose $X_r,Y_r$ by disks with respective centers $2w(r_{\rm mid})$ and $2\sqrt i\,w(ir_{\rm mid})$ and radius $.006+2.8/n$, reduced to $.006+1.45/n$ at $a\ge1$. This uses $\partial_\ell w=-2\dot w$ and item 3 in Appendix~\ref{cert}. Use lower bounds on real and imaginary parts in the decreasing factors in \eqref{J}, and upper bounds on the two absolute differences. All denominators are checked positive.
+
+The two inner integrals in $A$ are bounded by the composite trapezoid rule with two equal panels each, using convexity. For $C$ use four equal panels in $\theta$. Its inner integrand is a positive linear combination of log-convex functions, since each summand is the exponential of an affine function divided by a positive affine function to power one or two. The outer upper sums use $u\dd u=u^2|\dd\ell|$.
+
+The omitted tails in $\mathcal J$ cost less than $10^{-5}$ uniformly. For $u\ge8$ use $X_r,\Re Y_r\ge0$, $X_r,|Y_r|,\gamma_j\le 30$ and $\Im Y_r\ge-u/(20\sigma_j)$. The real-ray exponential including $e^{h^2u^2}$ is at most $e^{-.74u^2}$ and the other is at most $e^{-.99u^2}$. For $u<10^{-9}$ use $\Im Y_r\ge1$, $\gamma_j/\sqrt2\ge 2$ and $|X_r|+|Y_r|\le50+5\sqrt{|\log u|}$ from \eqref{jet}. In particular the factor $1/u$ in $C$ is canceled by the integration weight.
+
+For the denominator, integration by parts gives
+\[
+ I_0(\gamma)=1-\gamma(\sqrt\pi/2)e^{\gamma^2/4}\operatorname{erfc}(\gamma/2).
+\]
+With the tail allowance included, \texttt{posproof.py} gives upper bounds $.26$ and $.165$ for $\mathcal J/I_0$ in the two blocks. This proves \eqref{strictcomp}.
+
+\subsection{Beyond the last interval}
+Take $\sigma=1/y$, $l=\log\sigma\ge66$, $\gamma=2\sqrt l$. The finite intervals reach $y=1.08/\sigma_{224}$, so the ranges overlap. For $u\le\sqrt l$,
+\[
+ \ell=l-\log(2\sqrt\pi u)\ge .94l .
+\]
+By \eqref{jet} and \eqref{tube}, $X_r\ge1.9\sqrt l$, both components of $Y_r$ are at least $1.32\sqrt l$, and
+\[
+ |X_r-\gamma|\vee|Y_r-\gamma\sqrt i|
+ \le .006+\frac{1.05}{\sqrt l}(|\log u|+2.2)=:E_u.
+\]
+Here use $|\sqrt z-\sqrt l|=|z-l|/|\sqrt z+\sqrt l|$ for $z=\ell$ or $\ell-i\pi/4$. Thus
+\[
+ A+C\le E_u e^{-1.9u\sqrt l}\left(.56u+\frac{.85}{\sqrt l}+
+                                              \frac{.575}{lu}\right).
+\]
+For $u>\sqrt l$ one can use $10\sqrt l\,(u+1/u)e^{-.74u^2}$ by \eqref{jet} for $\ell\ge8$, item 1 of Appendix~\ref{cert} for $-3\le\ell\le8$, and boundedness of the real boundary and \eqref{lated} for larger radii. To integrate the first bound let $v=u\sqrt l$ and $P(v)=.56v^2+.85v+.575$. The integrals of $1$ and $|\log v|$ against $(2/\pi)P(v)e^{-1.9v}\dd v$ are bounded by $.45$ and $.70$. For the latter, discard the exponential up to one and use $\log v\le v/e$ above one. Consequently
+\[
+ \mathcal J(\sigma,\gamma)\le \frac{.25\log l+2}{l^2}+\frac{.003}{l^{3/2}}
+ <\frac{.06}{l}.
+\]
+On the other hand $I_0\ge1/(2l)-3/(4l^2)$ by replacing $e^{-z}$ by $1-z$. Hence $e^{-1}I_0>.17/l$. This completes the comparison on the remaining range.
+
+\subsection{Scope of the computation}
+The input consists of the decimal table, the mesh specifications and the error estimates above. In the supplement, \texttt{python verify.py} runs the checks using ball arithmetic. The option \texttt{--rebuild} recomputes the 10,203 quadrature nodes before interpolation. The saved samples accelerate a repeat of the interpolation checks. They can be regenerated from the table by the full run. The computation concerns the single model $k=1$. Its use for nearby parameters is through the analytic argument of Section~\ref{stable}. In particular it gives no decision for the numerical parameters $k=.75$ discussed in Section~1.
+\begin{thebibliography}{9}
+\bibitem{CC} X. Chen and J. Chadam,
+A mathematical analysis of the optimal exercise boundary for American put options,
+\emph{SIAM J. Math. Anal.} \textbf{38} (2007), 1613--1641.
+\href{https://doi.org/10.1137/S0036141003437708}{doi:10.1137/S0036141003437708}.
+\bibitem{CKL} S. Christensen, J. Kallsen and M. Lenga,
+Are American options European after all?,
+\emph{Ann. Appl. Probab.} \textbf{32} (2022), 853--892.
+\href{https://doi.org/10.1214/21-AAP1698}{doi:10.1214/21-AAP1698}.
+\bibitem{JM1} B. Jourdain and C. Martini,
+American prices embedded in European prices,
+\emph{Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire} \textbf{18} (2001), 1--17.
+\bibitem{JM2} B. Jourdain and C. Martini,
+Approximation of American put prices by European prices via an embedding method,
+\emph{Ann. Appl. Probab.} \textbf{12} (2002), 196--223.
+\href{https://doi.org/10.1214/aoap/1015961161}{doi:10.1214/aoap/1015961161}.
+\bibitem{Lenga} M. Lenga,
+\emph{Representable Options}, Ph.D. thesis, Kiel University, 2017.
+\href{https://d-nb.info/1135607788/34}{German National Library}.
+\end{thebibliography}
+\end{document}
+
+
+
+
+
